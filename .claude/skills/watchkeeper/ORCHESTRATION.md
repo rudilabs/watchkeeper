@@ -17,8 +17,8 @@ For `spin` or `spin <number>`, help the user pick one of the twelve ideas in `${
 
 1. Get the idea number from the shell. Never choose it yourself.
    - `spin` alone: run `shuf -i 1-12 -n 1`. If `shuf` isn't there, use `Get-Random -Minimum 1 -Maximum 13` in PowerShell, or the seconds from `date +%S`, divided by 12, remainder plus 1.
-   - `spin <number>`: the number means something to the user, such as the year they were born or their house number. Run `expr <number> % 12`. A result of 0 means idea 12. (`expr` exits with an error code when the answer is 0; the 0 is still right.) If the input isn't a whole number of 1 or more, ask for one.
-2. Read that idea in `IDEAS.md`. Show its number, name, what it makes, what it needs, and its prompt. If they used their own number, show the sum too, for example "1987 ÷ 12 leaves 7".
+   - `spin <number>`: the number means something to the user, such as the year they were born or their house number. Run `expr <number> / 12` and `expr <number> % 12` for the whole twelves and the remainder. The remainder is the idea; 0 means idea 12. (`expr` exits with an error code when the answer is 0; the 0 is still right.) If the input isn't a whole number of 1 or more, ask for one.
+2. Read that idea in `IDEAS.md`. Show its number, name, what it makes, what it needs, and its prompt. If they used their own number, show the working in whole numbers, for example "1987 ÷ 12 = 165 remainder 7 (165 × 12 = 1980, and 1987 − 1980 = 7)". Users checking on a calculator will see a decimal, so show the remainder, not the decimal.
 3. Ask: go with it, spin again, or pick a different number from the list?
 4. When they choose, treat the idea's prompt as their idea and carry on with Phase 1. Offer the idea's "If you're not sure" answers as suggestions in your questions; the user's own answers always win.
 5. A starter idea is a practice run. Use the full procedure even if it looks small enough for Quick mode, so the user sees every stage.

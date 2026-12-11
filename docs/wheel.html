@@ -86,7 +86,7 @@
       <section class="panel">
         <button class="primary" id="spin">Spin the wheel</button>
         <div style="margin-top:18px">
-          <label for="num">Or use a number that means something to you, like the year you were born or your house number</label>
+          <label for="num">Or use a number that means something to you, like the year you were born or your house number. It counts out twelves and uses what's left over.</label>
           <div class="number-row">
             <input id="num" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1987">
             <button class="secondary" id="useNum">Use my number</button>
@@ -341,9 +341,12 @@ function useNumber() {
   const hint = document.getElementById("hint");
   if (!/^\d+$/.test(raw) || /^0+$/.test(raw)) { hint.textContent = "Type a whole number of 1 or more, like 1987 or 42."; return; }
   hint.textContent = "";
-  const rem = Number(BigInt(raw) % BigInt(N));
+  const big = BigInt(raw);
+  const whole = big / BigInt(N);
+  const rem = Number(big % BigInt(N));
   const ideaNumber = rem === 0 ? N : rem;
-  const sum = raw + " ÷ " + N + " leaves " + rem + (rem === 0 ? ", so it's idea " + N : "");
+  const sum = raw + " ÷ " + N + " = " + whole + " remainder " + rem +
+    " (" + whole + " × " + N + " = " + (whole * BigInt(N)) + ")" + (rem === 0 ? ", so it's idea " + N : "");
   landOn(ideaNumber - 1, () => show(ideaNumber - 1, sum));
 }
 

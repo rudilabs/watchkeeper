@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (11 December 2026)
+
+- Clearer number picks: the wheel and `/watchkeeper spin <number>` now show the working as "1987 ÷ 12 = 165 remainder 7 (165 × 12 = 1980)" instead of "leaves 7", and the docs explain why a calculator shows 165.58.
+
 ## 0.2.0 (11 December 2026)
 
 - New: twelve starter ideas for first runs (`IDEAS.md`), from a quiz night page to a procedure pack. Most need nothing but a web browser, and each comes with suggested answers to the intake questions.

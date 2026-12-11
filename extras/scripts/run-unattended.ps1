@@ -15,11 +15,11 @@ if ($NightOrders) { $prompt = "$prompt, $NightOrders" }
 
 $plan = '.watchkeeper\PLAN.md'
 if (-not (Test-Path $plan)) {
-    Write-Error "No $plan in this folder. Run /watchkeeper in Claude Code first and approve a plan."
+    [Console]::Error.WriteLine("No $plan in this folder. Run /watchkeeper in Claude Code first and approve a plan.")
     exit 1
 }
 if (-not (Select-String -Path $plan -Pattern '^Status: approved' -Quiet)) {
-    Write-Error "The plan in $plan isn't approved yet. Approve it in Claude Code first."
+    [Console]::Error.WriteLine("The plan in $plan isn't approved yet. Approve it in Claude Code first.")
     exit 1
 }
 
@@ -31,12 +31,15 @@ Write-Host "Running unattended with a budget cap of US`$$Budget."
 if ($NightOrders) { Write-Host "Night orders: $NightOrders" }
 Write-Host "Raw result will be saved to $out"
 
-claude -p $prompt `
+# Read Claude Code's output as UTF-8 and save it without a byte-order mark, so any tool can read it.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$result = claude -p $prompt `
   --permission-mode acceptEdits `
   --permission-prompts none `
   --max-budget-usd $Budget `
-  --output-format json | Out-File -Encoding utf8 $out
+  --output-format json | Out-String
 $code = $LASTEXITCODE
+[System.IO.File]::WriteAllText((Join-Path (Get-Location) $out), $result, (New-Object System.Text.UTF8Encoding $false))
 
 Write-Host ""
 Write-Host "Finished with exit code $code. Read .watchkeeper\STATUS.md to see where it got to."

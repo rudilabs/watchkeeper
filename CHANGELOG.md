@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 (11 December 2026)
+
+- New: [The method on one page](docs/the-method.md), for using the method without Watchkeeper or with any tool, team or business.
+- README: who it's for, and a link to the one-page method.
+- Windows: the telemetry hook now reads its input as UTF-8 and ignores a byte-order mark, so log lines stay valid. Input that isn't JSON is stored as text.
+- Windows: the unattended run script saves results as UTF-8 without a byte-order mark, keeps non-English characters intact, and prints its refusal messages plainly with exit code 1.
+- macOS and Linux: the telemetry hook also ignores a byte-order mark.
+- Tested the installer, the hook and the unattended script on Windows with Windows PowerShell.
+
 ## 0.1.0 (11 December 2026)
 
 First public release. Early: ready for trial runs, not yet battle-tested.

@@ -10,6 +10,19 @@ It's a set of plain Markdown files: one skill, five agents and thirteen template
 
 > **Status: v0.1, early.** It works end to end on paper and is ready for real trial runs. Expect rough edges, and please report them.
 
+## Who it's for
+
+- You have a project that's bigger than one chat: an app, an automation, a set of documents.
+- You'd like AI agents to do the legwork, but you want to stay in charge of what gets built.
+- You want to see what happened while you were away, with proof, not just "done".
+- You don't need to be a developer. The tutorial assumes no coding.
+
+If the job takes ten minutes, you don't need this. Just ask Claude Code directly.
+
+## Use the method anywhere
+
+The ideas behind Watchkeeper don't depend on any tool. [The method on one page](docs/the-method.md) explains them in plain English, so you can use them with other AI tools, with a contractor, with your own team, or on your own.
+
 ## What happens when you use it
 
 ```mermaid
@@ -122,6 +135,7 @@ Everything is plain text you can open and read.
 |---|---|
 | Do your first run, step by step | [Tutorial: your first run](docs/tutorial-first-run.md) |
 | Understand how it works and why | [How Watchkeeper works](docs/how-it-works.md) |
+| Use the method without Watchkeeper | [The method on one page](docs/the-method.md) |
 | Get something specific done | [Guides](docs/guides/) |
 | Look up files, statuses or agents | [Reference](docs/reference.md) |
 | Test whether Watchkeeper itself is improving | [Evals](evals/README.md) |

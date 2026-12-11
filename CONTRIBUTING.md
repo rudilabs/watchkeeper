@@ -24,4 +24,4 @@ Small, focused changes are easier to test and review than big ones.
 - New eval tasks.
 - Clearer wording in the docs, especially for beginners.
 - Agent definitions for other AI coding tools.
-- Testing the PowerShell scripts on Windows.
+- Testing the PowerShell scripts on more Windows setups, including PowerShell 7.

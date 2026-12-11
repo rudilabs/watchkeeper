@@ -7,9 +7,8 @@ Use made-up data only. Don't put real customer, staff or personal details into a
 ## How to choose
 
 - Pick the one you like the look of.
-- Spin for one: type `/watchkeeper spin` in Claude Code, or open the [wheel page](../../../docs/wheel.html) in your browser.
-- Use a number that means something to you, like the year you were born or your house number: `/watchkeeper spin 1987`. Watchkeeper counts how many twelves fit into your number and uses what's left over (the remainder). For 1987, 165 twelves make 1980, which leaves 7, so you get idea 7. For 42, three twelves make 36, which leaves 6. If nothing is left over, as with 24, you get idea 12.
-- Checking on a calculator? It shows 1987 ÷ 12 = 165.58. Multiply the whole number back, 165 × 12 = 1980, then take that from your number: 1987 − 1980 = 7.
+- Spin the wheel: open the [wheel page](../../../docs/wheel.html) in your browser.
+- Or type `/watchkeeper spin` in Claude Code and it picks one for you.
 
 ## The list
 

@@ -1,8 +1,14 @@
 # Changelog
 
+## 0.2.2 (11 December 2026)
+
+- Simpler picking: the number option (`/watchkeeper spin <number>`) is gone. You spin the wheel, or pick from the list.
+- The wheel page spins with a ticking pointer and highlights the idea it lands on.
+- Safe settings no longer allow `expr`, which only the number option used.
+
 ## 0.2.1 (11 December 2026)
 
-- Clearer number picks: the wheel and `/watchkeeper spin <number>` now show the working as "1987 ÷ 12 = 165 remainder 7 (165 × 12 = 1980)" instead of "leaves 7", and the docs explain why a calculator shows 165.58.
+- Clearer number picks: the wheel and `/watchkeeper spin <number>` show the working as "1987 ÷ 12 = 165 remainder 7 (165 × 12 = 1980)" instead of "leaves 7".
 
 ## 0.2.0 (11 December 2026)
 

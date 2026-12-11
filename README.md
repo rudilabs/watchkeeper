@@ -93,7 +93,7 @@ No coding experience is needed to follow the tutorial, but you'll be typing comm
    ```
    /watchkeeper spin
    ```
-   It picks one of twelve [starter ideas](.claude/skills/watchkeeper/IDEAS.md) for a first run. Add a number that means something to you, like `/watchkeeper spin 1987`, and it uses that instead. Or skip the wheel and describe your own idea: `/watchkeeper <your idea>`.
+   It picks one of twelve [starter ideas](.claude/skills/watchkeeper/IDEAS.md) for a first run. Or skip the wheel and describe your own idea: `/watchkeeper <your idea>`.
 4. Answer its questions, read the plan, and approve it if it looks right.
 
 The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this step by step, with what to expect at each stage.
@@ -104,7 +104,6 @@ The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this s
 |---|---|
 | `/watchkeeper <your idea>` | Starts a new project, or adds work to the current one |
 | `/watchkeeper spin` | Picks a [starter idea](.claude/skills/watchkeeper/IDEAS.md) at random for a practice run |
-| `/watchkeeper spin <number>` | Picks the starter idea your number lands on, such as your birth year or house number |
 | `/watchkeeper continue` | Picks up an approved plan where it stopped |
 | `/watchkeeper continue unattended` | Keeps working without check-ins until it needs you or finishes |
 | `/watchkeeper continue unattended, <night orders>` | The same, with limits for this run only, for example `stop after milestone 1` or `don't touch the database` |

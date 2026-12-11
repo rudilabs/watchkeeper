@@ -29,9 +29,11 @@
   @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
   .wheel-wrap { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; }
   .wheel-wrap canvas { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 12px 40px rgba(0,0,0,.45), 0 0 0 6px #22314f, 0 0 0 9px var(--accent); }
-  .pointer { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 0; height: 0;
+  .pointer { position: absolute; top: -14px; left: 50%; margin-left: -16px; transform-origin: 16px 0; width: 0; height: 0;
     border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 30px solid var(--accent);
     filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); z-index: 2; }
+  .pointer.tick { animation: tick .12s ease-out; }
+  @keyframes tick { 0% { transform: rotate(0); } 40% { transform: rotate(-16deg); } 100% { transform: rotate(0); } }
   .hub { position: absolute; inset: 41%; border-radius: 50%; background: var(--bg); border: 4px solid var(--accent); padding: 0; display: grid; place-items: center; font-weight: 700; color: var(--accent); font-size: .85rem; z-index: 2; }
   .hub:hover { background: #1b2a4a; }
   .hub:disabled { opacity: .8; cursor: default; }
@@ -44,9 +46,6 @@
   .primary:disabled { opacity: .6; cursor: default; }
   .secondary { background: transparent; color: var(--text); border-color: var(--line); }
   .secondary:hover { border-color: var(--accent); }
-  .number-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-  .number-row input { flex: 1 1 140px; min-width: 0; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #0f1a2e; color: var(--text); }
-  label { color: var(--muted); font-size: .95rem; }
   .hint { color: var(--muted); font-size: .9rem; margin: 8px 0 0; min-height: 1.4em; }
   .result-empty { color: var(--muted); }
   .badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
@@ -70,13 +69,13 @@
 <main>
   <header>
     <h1>Watchkeeper starter ideas</h1>
-    <p>Not sure what to try first? Spin the wheel, or use a number that means something to you. You'll get a prompt to paste into Claude Code.</p>
+    <p>Not sure what to try first? Spin the wheel for a starter idea, then paste its prompt into Claude Code.</p>
   </header>
 
   <div class="layout">
     <div>
       <div class="wheel-wrap">
-        <div class="pointer" aria-hidden="true"></div>
+        <div class="pointer" id="pointer" aria-hidden="true"></div>
         <canvas id="wheel" width="880" height="880" role="img" aria-label="A wheel with 12 starter ideas"></canvas>
         <button class="hub" id="hub" aria-label="Spin the wheel">SPIN</button>
       </div>
@@ -85,14 +84,7 @@
     <div>
       <section class="panel">
         <button class="primary" id="spin">Spin the wheel</button>
-        <div style="margin-top:18px">
-          <label for="num">Or use a number that means something to you, like the year you were born or your house number. It counts out twelves and uses what's left over.</label>
-          <div class="number-row">
-            <input id="num" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1987">
-            <button class="secondary" id="useNum">Use my number</button>
-          </div>
-          <p class="hint" id="hint"></p>
-        </div>
+        <p class="hint">Or open the list below and pick one yourself.</p>
       </section>
 
       <section class="panel result" aria-live="polite" id="result">
@@ -109,7 +101,7 @@
   </div>
 
   <footer>
-    Part of <a href="https://github.com/rudilabs/watchkeeper">Watchkeeper</a>. The same ideas, with more detail, are in <code>.claude/skills/watchkeeper/IDEAS.md</code>. In Claude Code you can also type <code>/watchkeeper spin</code> or <code>/watchkeeper spin 1987</code>.
+    Part of <a href="https://github.com/rudilabs/watchkeeper">Watchkeeper</a>. The same ideas, with more detail, are in <code>.claude/skills/watchkeeper/IDEAS.md</code>. In Claude Code you can also type <code>/watchkeeper spin</code>.
   </footer>
 </main>
 
@@ -230,6 +222,7 @@ const N = IDEAS.length;
 const SEG = 360 / N;
 const canvas = document.getElementById("wheel");
 const ctx = canvas.getContext("2d");
+const pointer = document.getElementById("pointer");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let rotation = 0;
 let spinning = false;
@@ -237,11 +230,11 @@ let spinning = false;
 function textColour(hex) {
   const v = parseInt(hex.slice(1), 16);
   const [r, g, b] = [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
-  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return lum > 0.3 ? "#14213d" : "#ffffff";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#14213d" : "#ffffff";
 }
 
-function draw() {
+// Draws the wheel. With a winner, every other segment is dimmed.
+function draw(winner) {
   const size = canvas.width, c = size / 2, r = c - 4;
   ctx.clearRect(0, 0, size, size);
   for (let i = 0; i < N; i++) {
@@ -253,6 +246,10 @@ function draw() {
     ctx.closePath();
     ctx.fillStyle = COLOURS[i % COLOURS.length];
     ctx.fill();
+    if (winner !== undefined && i !== winner) {
+      ctx.fillStyle = "rgba(14,23,38,.55)";
+      ctx.fill();
+    }
     ctx.strokeStyle = "rgba(14,23,38,.55)";
     ctx.lineWidth = 3;
     ctx.stroke();
@@ -261,6 +258,7 @@ function draw() {
     ctx.translate(c, c);
     ctx.rotate(start + (SEG / 2) * Math.PI / 180);
     ctx.fillStyle = textColour(COLOURS[i % COLOURS.length]);
+    ctx.globalAlpha = winner !== undefined && i !== winner ? 0.55 : 1;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     ctx.font = "700 34px system-ui, -apple-system, Segoe UI, sans-serif";
@@ -269,23 +267,14 @@ function draw() {
     ctx.fillText(IDEAS[i].name, r - 72, 1);
     ctx.restore();
   }
-}
-
-function landOn(index, onDone) {
-  if (spinning) return;
-  spinning = true;
-  document.getElementById("spin").disabled = true;
-  document.getElementById("hub").disabled = true;
-  const jitter = (randomInt(1000) / 1000 - 0.5) * SEG * 0.6;
-  const target = 360 - (index * SEG + SEG / 2) + jitter;
-  const current = ((rotation % 360) + 360) % 360;
-  let delta = ((target - current) % 360 + 360) % 360;
-  if (!reduceMotion) delta += 360 * (4 + randomInt(3));
-  rotation += delta;
-  canvas.style.transition = reduceMotion ? "none" : "transform 4.2s cubic-bezier(.12,.68,.13,1)";
-  canvas.style.transform = "rotate(" + rotation + "deg)";
-  const finish = () => { spinning = false; document.getElementById("spin").disabled = false; document.getElementById("hub").disabled = false; onDone(); };
-  if (reduceMotion) finish(); else setTimeout(finish, 4300);
+  if (winner !== undefined) {
+    const start = (-90 + winner * SEG) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.arc(c, c, r - 3, start, start + SEG * Math.PI / 180);
+    ctx.strokeStyle = "#e9b949";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+  }
 }
 
 function randomInt(max) {
@@ -294,23 +283,72 @@ function randomInt(max) {
   return a[0] % max;
 }
 
+// Which segment is under the pointer at a given rotation.
+function segmentAt(rot) {
+  return Math.floor((((360 - rot) % 360) + 360) % 360 / SEG);
+}
+
+function tick() {
+  pointer.classList.remove("tick");
+  void pointer.offsetWidth;
+  pointer.classList.add("tick");
+}
+
+function setBusy(busy) {
+  spinning = busy;
+  document.getElementById("spin").disabled = busy;
+  document.getElementById("hub").disabled = busy;
+}
+
+// Turns the wheel so that segment `index` stops under the pointer.
+function landOn(index, onDone) {
+  if (spinning) return;
+  setBusy(true);
+  draw();
+  const jitter = (randomInt(1000) / 1000 - 0.5) * SEG * 0.6;
+  const target = 360 - (index * SEG + SEG / 2) + jitter;
+  const current = ((rotation % 360) + 360) % 360;
+  let delta = ((target - current) % 360 + 360) % 360;
+  const finish = () => { draw(index); setBusy(false); onDone(); };
+  if (reduceMotion) {
+    rotation += delta;
+    canvas.style.transform = "rotate(" + rotation + "deg)";
+    finish();
+    return;
+  }
+  delta += 360 * (5 + randomInt(3));
+  const from = rotation;
+  const duration = 4800;
+  const t0 = performance.now();
+  let lastSeg = segmentAt(from);
+  function frame(now) {
+    const t = Math.min(1, (now - t0) / duration);
+    const eased = 1 - Math.pow(1 - t, 4);
+    rotation = from + delta * eased;
+    canvas.style.transform = "rotate(" + rotation + "deg)";
+    const seg = segmentAt(rotation);
+    if (seg !== lastSeg) { lastSeg = seg; tick(); }
+    if (t < 1) requestAnimationFrame(frame); else finish();
+  }
+  requestAnimationFrame(frame);
+}
+
 function escapeHtml(s) {
   return s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 }
 
-function show(index, sumText) {
+function show(index) {
   const idea = IDEAS[index];
   const el = document.getElementById("result");
   el.innerHTML =
-    (sumText ? '<p class="sum">' + escapeHtml(sumText) + "</p>" : "") +
     '<span class="badge" style="background:' + KIND_COLOUR[idea.kind] + ';color:#14213d">' + idea.kind + "</span>" +
-    '<span class="badge" style="background:#0f1a2e;color:#9aa8bf;border:1px solid #26355a">Idea ' + idea.n + " of " + N + "</span>" +
     "<h3>" + escapeHtml(idea.name) + "</h3>" +
     '<p class="meta">You get: ' + escapeHtml(idea.gets) + ". Needs: " + escapeHtml(idea.needs) + ".</p>" +
     '<pre id="prompt">' + escapeHtml(idea.prompt) + "</pre>" +
     '<button class="secondary" id="copy">Copy prompt</button> <button class="secondary" id="again">Spin again</button>' +
     '<p class="unsure"><strong>If it asks and you are not sure:</strong> ' + escapeHtml(idea.unsure) + "</p>" +
     '<ol class="steps"><li>Make an empty folder and run <code>git init</code> in it.</li><li>Open Claude Code in that folder.</li><li>Paste the prompt, answer its questions, and approve the plan when it looks right.</li></ol>';
+  el.dataset.idea = String(idea.n);
   document.getElementById("copy").onclick = copyPrompt;
   document.getElementById("again").onclick = spin;
 }
@@ -331,23 +369,8 @@ function copyPrompt() {
 }
 
 function spin() {
-  document.getElementById("hint").textContent = "";
   const index = randomInt(N);
   landOn(index, () => show(index));
-}
-
-function useNumber() {
-  const raw = document.getElementById("num").value.replace(/[\s,]/g, "");
-  const hint = document.getElementById("hint");
-  if (!/^\d+$/.test(raw) || /^0+$/.test(raw)) { hint.textContent = "Type a whole number of 1 or more, like 1987 or 42."; return; }
-  hint.textContent = "";
-  const big = BigInt(raw);
-  const whole = big / BigInt(N);
-  const rem = Number(big % BigInt(N));
-  const ideaNumber = rem === 0 ? N : rem;
-  const sum = raw + " ÷ " + N + " = " + whole + " remainder " + rem +
-    " (" + whole + " × " + N + " = " + (whole * BigInt(N)) + ")" + (rem === 0 ? ", so it's idea " + N : "");
-  landOn(ideaNumber - 1, () => show(ideaNumber - 1, sum));
 }
 
 function buildList() {
@@ -355,7 +378,7 @@ function buildList() {
   IDEAS.forEach((idea, i) => {
     const li = document.createElement("li");
     const b = document.createElement("button");
-    b.innerHTML = '<span class="dot" style="background:' + COLOURS[i] + '"></span><span>' + idea.n + ". " + escapeHtml(idea.name) + ' <span style="color:#9aa8bf">(' + idea.kind + ")</span></span>";
+    b.innerHTML = '<span class="dot" style="background:' + COLOURS[i] + '"></span><span>' + escapeHtml(idea.name) + ' <span style="color:#9aa8bf">(' + idea.kind + ")</span></span>";
     b.onclick = () => { landOn(i, () => show(i)); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); };
     li.appendChild(b);
     ul.appendChild(li);
@@ -364,8 +387,6 @@ function buildList() {
 
 document.getElementById("spin").onclick = spin;
 document.getElementById("hub").onclick = spin;
-document.getElementById("useNum").onclick = useNumber;
-document.getElementById("num").addEventListener("keydown", e => { if (e.key === "Enter") useNumber(); });
 draw();
 buildList();
 </script>

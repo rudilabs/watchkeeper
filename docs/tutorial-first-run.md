@@ -48,13 +48,7 @@ Then let the wheel choose:
 /watchkeeper spin
 ```
 
-Or use a number that means something to you, like the year you were born or your house number:
-
-```
-/watchkeeper spin 1987
-```
-
-It counts how many twelves fit into your number and uses what's left over: 165 twelves make 1980, so 1987 leaves 7 and lands on idea 7. (A calculator shows 165.58 for 1987 ÷ 12. The leftover 7 is the part after the point.) It shows you the idea and its prompt, then asks whether to go with it, spin again or pick another. You can also browse [all twelve ideas](../.claude/skills/watchkeeper/IDEAS.md), or open the [wheel page](wheel.html) in your browser and copy a prompt from there.
+It shows you the idea and its prompt, then asks whether to go with it, spin again or pick another. You can also open the [wheel page](wheel.html) in your browser for a proper spin and copy the prompt from there, or browse [all twelve ideas](../.claude/skills/watchkeeper/IDEAS.md).
 
 This tutorial follows idea 1, quiz night, as its example. Every idea runs the same way.
 

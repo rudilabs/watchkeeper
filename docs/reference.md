@@ -8,7 +8,6 @@ Lookup tables for files, agents, statuses, events, commands and terms.
 |---|---|
 | `/watchkeeper <idea>` | Starts a run, or adds work to an existing one |
 | `/watchkeeper spin` | Picks one of the twelve starter ideas in `IDEAS.md` with a random number from the shell |
-| `/watchkeeper spin <number>` | Picks the starter idea for that number: the remainder after dividing by 12, where 0 means idea 12 |
 | `/watchkeeper continue` | Resumes an approved plan |
 | `/watchkeeper continue unattended` | Resumes without check-ins until a stop condition |
 | `/watchkeeper continue unattended, <night orders>` | The same, with limits for this run only |

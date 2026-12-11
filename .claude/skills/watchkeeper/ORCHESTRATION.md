@@ -11,6 +11,18 @@ SKILL.md gives the rules and the phase list. This file says how to carry out eac
 
 Log the start: a `LOG.md` row of type `run_started` or `run_resumed`.
 
+## Starter ideas (spin)
+
+For `spin` or `spin <number>`, help the user pick one of the twelve ideas in `${CLAUDE_SKILL_DIR}/IDEAS.md`.
+
+1. Get the idea number from the shell. Never choose it yourself.
+   - `spin` alone: run `shuf -i 1-12 -n 1`. If `shuf` isn't there, use `Get-Random -Minimum 1 -Maximum 13` in PowerShell, or the seconds from `date +%S`, divided by 12, remainder plus 1.
+   - `spin <number>`: the number means something to the user, such as the year they were born or their house number. Run `expr <number> % 12`. A result of 0 means idea 12. (`expr` exits with an error code when the answer is 0; the 0 is still right.) If the input isn't a whole number of 1 or more, ask for one.
+2. Read that idea in `IDEAS.md`. Show its number, name, what it makes, what it needs, and its prompt. If they used their own number, show the sum too, for example "1987 ÷ 12 leaves 7".
+3. Ask: go with it, spin again, or pick a different number from the list?
+4. When they choose, treat the idea's prompt as their idea and carry on with Phase 1. Offer the idea's "If you're not sure" answers as suggestions in your questions; the user's own answers always win.
+5. A starter idea is a practice run. Use the full procedure even if it looks small enough for Quick mode, so the user sees every stage.
+
 ## Phase 1: Intake
 
 Aim: know what done looks like before anyone builds anything.
@@ -28,7 +40,7 @@ Aim: know what done looks like before anyone builds anything.
 
 | Mode | When | What happens |
 |---|---|---|
-| Quick | One or two small tasks in one area, under about an hour | Tell the user this doesn't need Watchkeeper and suggest a normal session. Stop unless they insist. |
+| Quick | One or two small tasks in one area, under about an hour, and not a starter idea | Tell the user this doesn't need Watchkeeper and suggest a normal session. Stop unless they insist. |
 | Planned run | A fixed end state you can check: an app, a migration, a workflow | Full procedure. |
 | Rolling | An ongoing stream: a backlog, recurring improvements | Same files; each new request adds tasks under its own approval. |
 

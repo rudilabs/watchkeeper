@@ -3,6 +3,8 @@
     "allow": [
       "Edit(./.watchkeeper/**)",
       "Bash(date *)",
+      "Bash(shuf *)",
+      "Bash(expr *)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",

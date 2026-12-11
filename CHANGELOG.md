@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (11 December 2026)
+
+- New: twelve starter ideas for first runs (`IDEAS.md`), from a quiz night page to a procedure pack. Most need nothing but a web browser, and each comes with suggested answers to the intake questions.
+- New: `/watchkeeper spin` picks a starter idea with a random number from the shell. `/watchkeeper spin <number>` uses a number that means something to you, such as your birth year or house number.
+- New: a wheel page (`docs/wheel.html`) to spin for an idea in the browser and copy its prompt.
+- Starter ideas always get the full procedure, even when they are small enough for Quick mode, so you see every stage.
+- The first-run tutorial and Quick start now use the starter ideas instead of a command-line to-do app.
+- Safe settings now allow `shuf` and `expr`, which the spin uses.
+
 ## 0.1.1 (11 December 2026)
 
 - New: [The method on one page](docs/the-method.md), for using the method without Watchkeeper or with any tool, team or business.

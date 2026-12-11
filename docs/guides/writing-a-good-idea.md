@@ -2,6 +2,8 @@
 
 The orchestrator asks questions anyway, but a good first message gets you a better plan with fewer rounds.
 
+Stuck for something to try? `/watchkeeper spin` picks one of the [starter ideas](../../.claude/skills/watchkeeper/IDEAS.md), each written the way this guide describes.
+
 ## Include these if you know them
 
 | Include | Example |

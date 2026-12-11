@@ -89,10 +89,11 @@ No coding experience is needed to follow the tutorial, but you'll be typing comm
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
-3. Restart Claude Code, open your project folder, and type:
+3. Restart Claude Code, open an empty project folder, and type:
    ```
-   /watchkeeper Build a small command-line to-do list app with tests and a README
+   /watchkeeper spin
    ```
+   It picks one of twelve [starter ideas](.claude/skills/watchkeeper/IDEAS.md) for a first run. Add a number that means something to you, like `/watchkeeper spin 1987`, and it uses that instead. Or skip the wheel and describe your own idea: `/watchkeeper <your idea>`.
 4. Answer its questions, read the plan, and approve it if it looks right.
 
 The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this step by step, with what to expect at each stage.
@@ -102,6 +103,8 @@ The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this s
 | Type this | What happens |
 |---|---|
 | `/watchkeeper <your idea>` | Starts a new project, or adds work to the current one |
+| `/watchkeeper spin` | Picks a [starter idea](.claude/skills/watchkeeper/IDEAS.md) at random for a practice run |
+| `/watchkeeper spin <number>` | Picks the starter idea your number lands on, such as your birth year or house number |
 | `/watchkeeper continue` | Picks up an approved plan where it stopped |
 | `/watchkeeper continue unattended` | Keeps working without check-ins until it needs you or finishes |
 | `/watchkeeper continue unattended, <night orders>` | The same, with limits for this run only, for example `stop after milestone 1` or `don't touch the database` |
@@ -134,6 +137,7 @@ Everything is plain text you can open and read.
 | If you want to... | Read |
 |---|---|
 | Do your first run, step by step | [Tutorial: your first run](docs/tutorial-first-run.md) |
+| Find something to try first | [Starter ideas](.claude/skills/watchkeeper/IDEAS.md), or download the repo and open [the wheel page](docs/wheel.html) in your browser |
 | Understand how it works and why | [How Watchkeeper works](docs/how-it-works.md) |
 | Use the method without Watchkeeper | [The method on one page](docs/the-method.md) |
 | Get something specific done | [Guides](docs/guides/) |

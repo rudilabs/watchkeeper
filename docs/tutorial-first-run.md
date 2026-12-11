@@ -1,8 +1,8 @@
 # Tutorial: your first run
 
-In this tutorial you'll use Watchkeeper to build a small command-line to-do app from a one-sentence idea. It takes about 30 to 60 minutes, most of which is the agents working. You'll see every stage: questions, a plan, building, checking, drift checks and hand back.
+In this tutorial you'll pick a small starter project and watch Watchkeeper build it from a one-sentence idea. It takes about 30 to 60 minutes, most of which is the agents working. You'll see every stage: questions, a plan, building, checking, drift checks and hand back.
 
-You don't need to know Python. The point is to watch how Watchkeeper runs, not to write code.
+You don't need to know how to code. The point is to watch how Watchkeeper runs.
 
 ## Before you start
 
@@ -17,8 +17,8 @@ You need:
 In a terminal:
 
 ```bash
-mkdir todo-practice
-cd todo-practice
+mkdir watchkeeper-practice
+cd watchkeeper-practice
 git init
 git commit --allow-empty -m "start"
 ```
@@ -34,30 +34,42 @@ cp /path/to/watchkeeper/extras/settings/project-settings.json .claude/settings.j
 
 On Windows, use `Copy-Item` with the same paths.
 
-## 2. Start Claude Code and give it the idea
+## 2. Pick a starter idea
+
+Start Claude Code:
 
 ```bash
 claude
 ```
 
-Then type:
+Then let the wheel choose:
 
 ```
-/watchkeeper Build a small Python command-line to-do list: add, list, complete and delete items, saved to a JSON file. It needs tests and a README.
+/watchkeeper spin
 ```
+
+Or use a number that means something to you, like the year you were born or your house number:
+
+```
+/watchkeeper spin 1987
+```
+
+It divides your number by 12 and the remainder is your idea, so 1987 lands on idea 7. It shows you the idea and its prompt, then asks whether to go with it, spin again or pick another. You can also browse [all twelve ideas](../.claude/skills/watchkeeper/IDEAS.md), or open the [wheel page](wheel.html) in your browser and copy a prompt from there.
+
+This tutorial follows idea 1, quiz night, as its example. Every idea runs the same way.
 
 ## 3. Answer the questions
 
-The orchestrator (Watchkeeper itself, playing the officer on watch) reads the folder, then asks up to five questions in one message. Typical ones: how you'll judge it's done, whether to use only the standard library, where the data file should live. Answer in plain words. "Your call" is a fine answer for things you don't mind about.
+The orchestrator (Watchkeeper itself, playing the officer on watch) reads the folder, then asks up to five questions in one message. Typical ones: how you'll judge it's done, what to leave out, whether it must work without the internet. Answer in plain words. "Your call" is a fine answer for things you don't mind about. Each starter idea comes with suggested answers if you're not sure.
 
 It then creates `.watchkeeper/` and writes your answers into `INTAKE.md`. Open it to see your goal written down. That's the course everything is measured against. It also starts `STANDING-ORDERS.md`: your rules for this project, and the list of things that always come back to you.
 
 ## 4. Read and approve the plan
 
-Next it checks readiness (can it build, test and run this?), then writes:
+Next it checks readiness (can it build, check and open this?), then writes:
 
-- `CONTRACT.md`: the definition of done, as a list of checks such as "running `todo add "buy milk"` then `todo list` shows the item". Expect around 15 to 25 checks.
-- `PLAN.md`: about four tasks in one milestone, and an estimate of how many agent runs it will take.
+- `CONTRACT.md`: the definition of done, as a list of checks such as "clicking Reveal on any question shows its answer" or "the scoreboard keeps each team's total after a page reload". Expect around 15 to 25 checks.
+- `PLAN.md`: a handful of tasks in one milestone, and an estimate of how many agent runs it will take.
 
 It also runs the drift checker once to make sure the plan matches what you asked for.
 
@@ -75,30 +87,29 @@ Want to leave it? Type `/watchkeeper continue unattended` and it will stop posti
 
 When all tasks in the milestone are built, three agents run:
 
-- The reviewer reads the code and runs the tests.
-- The tester actually runs the app, the way you would, and pastes the output as evidence.
+- The reviewer reads the code and runs any tests.
+- The tester checks the result the way you would, as far as it can, and records the evidence. For a web page it reads the page and runs what checks it can. If you've connected a browser tool to Claude Code, it clicks through the page too.
 - The drift checker confirms the work still matches your goal and nothing extra crept in.
 
 Their reports land in `.watchkeeper/reports/`. If a check fails, the orchestrator creates a fix task, a worker fixes it, and the checks run again.
 
 ## 7. Review the result
 
-At the end you get a summary: what was built, which checks passed, links to the evidence, and anything that needs a manual check. Try the app yourself:
+At the end you get a summary: what was built, which checks passed, links to the evidence, and anything that needs a manual check. Try it yourself:
 
 ```bash
 git switch wk/<the branch name>
-python todo.py add "buy milk"
-python todo.py list
 ```
 
-The exact commands will be in the README the workers wrote. If you're happy, merge the branch yourself. Watchkeeper never merges for you.
+Then open the HTML file it made in your browser (double-click it in your file manager). The README the workers wrote says which file. If you're happy, merge the branch yourself. Watchkeeper never merges for you.
 
 ## 8. Do the retro
 
-Watchkeeper fills in `RETRO.md` with a scorecard and suggestions such as "briefs should always include the test command". Say which ones to keep. This is how it gets better at your kind of work.
+Watchkeeper fills in `RETRO.md` with a scorecard and suggestions such as "briefs should always say which file to open". Say which ones to keep. This is how it gets better at your kind of work.
 
 ## What next
 
-- Try a second idea in the same project: `/watchkeeper Add due dates and an overdue filter`. It adds to the existing plan.
+- Add to the same project: `/watchkeeper Add a 60-second timer to each round`. It adds to the existing plan.
+- Spin again in a fresh folder and try a different kind of idea.
+- Try it on something real of your own, with made-up data first.
 - Read [How Watchkeeper works](how-it-works.md) to understand why it's built this way.
-- Try a practice task from [evals](../evals/README.md) and fill in the scorecard.

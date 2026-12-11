@@ -2,6 +2,8 @@
 
 Each Watchkeeper run checks the work against its own contract. Evals answer a different question: when you change Watchkeeper itself, does it get better or worse? Without them, every change is a guess.
 
+Looking for something to try on your first run? Use the [starter ideas](../.claude/skills/watchkeeper/IDEAS.md) instead. These eval tasks stay fixed on purpose, so runs can be compared over time.
+
 ## How it works
 
 1. Pick a practice task from [tasks/](tasks/). Each one has a fixed idea prompt, fixed answers to the intake questions, and a set of reference checks that you grade by hand at the end.

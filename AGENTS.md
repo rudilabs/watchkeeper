@@ -22,4 +22,5 @@ Rules for AI agents (and people) editing this repository. These are not rules fo
 - Scripts must work on macOS, Linux and Windows, or come in a bash and a PowerShell version.
 - Hooks must never block Claude and must exit 0 on any error.
 - Writing style: plain words, short sentences, Australian English, no em dashes. Write for a beginner.
+- The wheel page (`docs/wheel.html`) carries a copy of the starter ideas. When you change `IDEAS.md`, update the page to match, and keep the ideas at twelve or change both together.
 - Record every change in `CHANGELOG.md`.

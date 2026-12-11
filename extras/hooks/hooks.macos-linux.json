@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "bash ~/.claude/watchkeeper/hooks/log-event.sh" } ] }
+    ],
+    "SubagentStart": [
+      { "hooks": [ { "type": "command", "command": "bash ~/.claude/watchkeeper/hooks/log-event.sh" } ] }
+    ],
+    "SubagentStop": [
+      { "hooks": [ { "type": "command", "command": "bash ~/.claude/watchkeeper/hooks/log-event.sh" } ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "command": "bash ~/.claude/watchkeeper/hooks/log-event.sh" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "bash ~/.claude/watchkeeper/hooks/log-event.sh" } ] }
+    ]
+  }
+}

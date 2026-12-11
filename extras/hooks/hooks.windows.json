@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "shell": "powershell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.claude\\watchkeeper\\hooks\\log-event.ps1\"" } ] }
+    ],
+    "SubagentStart": [
+      { "hooks": [ { "type": "command", "shell": "powershell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.claude\\watchkeeper\\hooks\\log-event.ps1\"" } ] }
+    ],
+    "SubagentStop": [
+      { "hooks": [ { "type": "command", "shell": "powershell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.claude\\watchkeeper\\hooks\\log-event.ps1\"" } ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "shell": "powershell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.claude\\watchkeeper\\hooks\\log-event.ps1\"" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "shell": "powershell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.claude\\watchkeeper\\hooks\\log-event.ps1\"" } ] }
+    ]
+  }
+}

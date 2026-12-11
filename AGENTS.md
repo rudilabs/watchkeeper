@@ -1,0 +1,25 @@
+# Working on Watchkeeper
+
+Rules for AI agents (and people) editing this repository. These are not rules for projects that use Watchkeeper.
+
+## Layout
+
+- `.claude/skills/watchkeeper/SKILL.md`: rules and phase list only. Keep it under 150 lines.
+- `.claude/skills/watchkeeper/ORCHESTRATION.md`: the procedure.
+- `.claude/skills/watchkeeper/templates/`: the file formats used in `.watchkeeper/`.
+- `.claude/agents/`: one file per agent.
+- `docs/`: tutorial, explanation, guides and reference (Diátaxis).
+- `evals/`: practice tasks and the scorecard.
+- `extras/`: optional hooks, settings and scripts.
+
+## Rules
+
+- A rule lives in one place. If you change a rule, search the repo for every mention and update them all, including the docs.
+- Agent names say what the agent does, in plain words (worker, reviewer, tester). Don't give agents nicknames that a beginner would have to look up.
+- Template headings and field names are a format. Rename one only together with every file that refers to it.
+- Check statuses, task statuses, verdicts and event names are listed in `docs/reference.md`. Keep that table and the skill in step.
+- Test any change to the skill or an agent with at least one eval task before and after, and put the scorecards in the pull request.
+- Scripts must work on macOS, Linux and Windows, or come in a bash and a PowerShell version.
+- Hooks must never block Claude and must exit 0 on any error.
+- Writing style: plain words, short sentences, Australian English, no em dashes. Write for a beginner.
+- Record every change in `CHANGELOG.md`.

@@ -1,0 +1,139 @@
+# Watchkeeper
+
+**Hand an idea to a crew of AI agents. They keep watch while you're away.**
+
+A ship's captain can't stay on the bridge all night. So they leave standing orders: what the crew can handle alone, and when to wake the captain. The officer on watch, the watchkeeper, runs the ship by those orders, keeps the log and checks the ship's position against the planned course.
+
+Watchkeeper does the same for AI agent work, and you're the captain. You say where you want to end up and what "done" means. An orchestrator agent plans the route and hands each job to a worker agent. Separate agents check the work with evidence and watch for drift off course. You can leave it running, and it wakes you whenever a decision is yours.
+
+It's a set of plain Markdown files: one skill, five agents and thirteen templates. There's no server, no database and no new tool to learn. It runs in [Claude Code](https://code.claude.com/docs/en/overview) today.
+
+> **Status: v0.1, early.** It works end to end on paper and is ready for real trial runs. Expect rough edges, and please report them.
+
+## What happens when you use it
+
+```mermaid
+flowchart LR
+  I["You: an idea"]:::you --> Q["Orchestrator asks<br/>a few questions"]
+  Q --> P["Plan + definition of done<br/>+ cost estimate"]
+  P --> A{"You approve?"}:::you
+  A -- change it --> P
+  A -- yes --> B["Workers build<br/>one task each"]
+  B --> C["Reviewer + tester check the work<br/>Drift checker watches the course"]
+  C -- something failed --> F["Fix tasks"] --> C
+  C -- all good --> H["You get results<br/>with evidence"]:::you
+  H --> R["Retro: what to<br/>do better next time"]
+  classDef you stroke-width:3px
+```
+
+The heavy outlines are the points where you decide. Everything between them can run while you're away.
+
+## The team
+
+| Who | What it does | Can it edit files? |
+|---|---|---|
+| You (the captain) | Set the destination, approve the plan, make the big calls, merge the result | Yes |
+| Orchestrator (the watchkeeper) | Plans the work, writes briefs, hands out tasks and keeps the log. Never builds anything itself. | Only its own `.watchkeeper/` files |
+| Worker | Builds one task from a written brief, starting fresh every time | Yes, inside its brief |
+| Reviewer | Checks the code: reads the changes, runs tests and linters | No |
+| Tester | Uses the result from the outside, the way a person would, and reports what it sees | No |
+| Drift checker | Compares the work with your goal and rules, and reports any drift off course | No |
+| Researcher | Answers questions about docs, APIs or existing code | No |
+
+## The ideas in plain English
+
+| Idea | What it means here |
+|---|---|
+| Definition of done | A list of checks written *before* any work starts, so "finished" can't quietly change. |
+| Standing orders | Your rules for the project: what the agents may decide alone, what always comes back to you, and when to wake you. They live in `STANDING-ORDERS.md`. |
+| Independent checks | The reviewer and the tester check the work. Neither can edit files, so neither can "fix" things to make them pass. |
+| Evidence | Every pass or fail comes with proof: command output, a screenshot path, a run ID. |
+| Drift | When work slowly moves away from what you asked for. The drift checker looks for it at every milestone. |
+| Human in the loop | You approve the plan and the final result. Anything risky or hard to undo waits for you. |
+| The log (telemetry) | A live `STATUS.md` dashboard, an event `LOG.md`, and optional automatic logging with hooks. |
+| Night orders (unattended runs) | Once you approve a plan, you can leave it running with a budget cap and limits of your own. It stops and waits when it needs you. |
+| Evals | Practice tasks and a scorecard so you can tell whether a change to Watchkeeper made it better or worse. |
+
+## What you need
+
+- [Claude Code](https://code.claude.com/docs/en/overview) installed and signed in.
+- [Git](https://git-scm.com/downloads). Watchkeeper does its work on a separate branch, so your main code stays safe.
+- A project folder. A brand-new empty one is best for your first run.
+
+No coding experience is needed to follow the tutorial, but you'll be typing commands into a terminal.
+
+## Quick start
+
+1. Download this repo (green **Code** button, then **Download ZIP**) and unzip it, or `git clone` it.
+2. Install it from inside the unzipped folder:
+
+   macOS or Linux:
+   ```bash
+   bash install.sh
+   ```
+
+   Windows (PowerShell):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+3. Restart Claude Code, open your project folder, and type:
+   ```
+   /watchkeeper Build a small command-line to-do list app with tests and a README
+   ```
+4. Answer its questions, read the plan, and approve it if it looks right.
+
+The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this step by step, with what to expect at each stage.
+
+## Commands
+
+| Type this | What happens |
+|---|---|
+| `/watchkeeper <your idea>` | Starts a new project, or adds work to the current one |
+| `/watchkeeper continue` | Picks up an approved plan where it stopped |
+| `/watchkeeper continue unattended` | Keeps working without check-ins until it needs you or finishes |
+| `/watchkeeper continue unattended, <night orders>` | The same, with limits for this run only, for example `stop after milestone 1` or `don't touch the database` |
+| `/watchkeeper status` | Tells you where things are, without doing any work |
+
+## What it creates in your project
+
+```text
+.watchkeeper/
+  STATUS.md            live dashboard: progress, checks, anything waiting on you
+  LOG.md               the log: every event, in order
+  INTAKE.md            your goal and what done looks like
+  CONTRACT.md          the checks that define done
+  PLAN.md              tasks, milestones and cost estimate
+  STANDING-ORDERS.md   who decides what, your rules, when to wake you, decisions made
+  tasks/  briefs/  handoffs/  reports/  runs/  telemetry/
+```
+
+Everything is plain text you can open and read.
+
+## Stay safe
+
+- Use dummy data. Never give agents real customer, patient or personal records, passwords or API keys.
+- Use safe permission defaults. Copy [extras/settings/project-settings.json](extras/settings/project-settings.json) into your project as `.claude/settings.json`. It blocks pushing, merging and reading `.env` files.
+- Review before you merge. Watchkeeper never merges or pushes. That's your call.
+- Watch the cost. Every agent run uses tokens. The plan shows an estimate before you approve, and unattended runs take a budget cap.
+
+## Documentation
+
+| If you want to... | Read |
+|---|---|
+| Do your first run, step by step | [Tutorial: your first run](docs/tutorial-first-run.md) |
+| Understand how it works and why | [How Watchkeeper works](docs/how-it-works.md) |
+| Get something specific done | [Guides](docs/guides/) |
+| Look up files, statuses or agents | [Reference](docs/reference.md) |
+| Test whether Watchkeeper itself is improving | [Evals](evals/README.md) |
+
+## Influences
+
+Watchkeeper combines long-standing practices from software and quality work: the four-eyes (maker-checker) principle, a definition of done agreed up front, test-first development, small batches with frequent checks, written handoffs, and blameless retrospectives. The standing orders, night orders and watchkeeping come from how ships are run when the captain is off the bridge. Its docs follow the [Diátaxis](https://diataxis.fr/) structure.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+[MIT](LICENSE).

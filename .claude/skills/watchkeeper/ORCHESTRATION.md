@@ -1,0 +1,210 @@
+# Orchestration procedure
+
+SKILL.md gives the rules and the phase list. This file says how to carry out each phase, how to keep the record, how to catch drift, and how to run unattended.
+
+## Phase 0: Start, resume or status
+
+- `status`: read `STATUS.md` and the last ten rows of `LOG.md`, summarise in a few lines, stop.
+- `continue` or `continue unattended`: read `PLAN.md`, `CONTRACT.md`, `STANDING-ORDERS.md`, `STATUS.md`, and the newest handoffs and reports. If `PLAN.md` is not marked approved, stop and ask for approval first. Otherwise pick up at the first task that is not `done` and carry on from phase 4 or 5.
+- An idea, and `.watchkeeper/PLAN.md` already exists: this is more work on a running project. Run a short intake for the new request, add tasks and checks, and get approval for the additions only.
+- An idea, and no `.watchkeeper/`: start at phase 1.
+
+Log the start: a `LOG.md` row of type `run_started` or `run_resumed`.
+
+## Phase 1: Intake
+
+Aim: know what done looks like before anyone builds anything.
+
+1. Create `.watchkeeper/` with `INTAKE.md`, `STANDING-ORDERS.md`, `STATUS.md` and `LOG.md` from the templates.
+2. Read what already exists: `README`, `AGENTS.md`, `CLAUDE.md`, the folder layout, recent commits. Don't ask the user what you can find yourself.
+3. Ask at most five questions, in one numbered message. Cover only what you could not find:
+   - The outcome, in their words, and how they will judge it.
+   - Constraints: tools, time, budget, things not to touch.
+   - How the result can be checked: commands, a script, test data, a way to run it.
+   - Decisions they want to keep for themselves.
+   - Anything out of scope.
+4. Fill in `INTAKE.md`. Copy kept decisions and standing orders (for example "dummy data only", "never touch production") into `STANDING-ORDERS.md`.
+5. Size the work and pick a mode:
+
+| Mode | When | What happens |
+|---|---|---|
+| Quick | One or two small tasks in one area, under about an hour | Tell the user this doesn't need Watchkeeper and suggest a normal session. Stop unless they insist. |
+| Planned run | A fixed end state you can check: an app, a migration, a workflow | Full procedure. |
+| Rolling | An ongoing stream: a backlog, recurring improvements | Same files; each new request adds tasks under its own approval. |
+
+## Phase 2: Readiness
+
+Aim: find out early whether the work can be checked. A tester that can't run the system can't prove anything.
+
+1. Copy `READINESS.md` and go through it. Try the commands yourself where it is safe and read-only.
+2. Mark each line yes, no or unknown, with a note.
+3. If behaviour testing will be impossible (no way to run the system, no test data, no logs), tell the user now. Offer two options: make a readiness task the first task, or accept code-level checks only and say so in the contract.
+
+## Phase 3: Plan and contract
+
+Aim: one plan the user approves, with done defined before the work.
+
+Write the contract first, then the tasks. Writing checks before the task list stops the plan from bending what "done" means.
+
+### 3a. The contract
+
+Copy `CONTRACT.md`. Each row is one check: one thing that must be true when the work is finished.
+
+- One behaviour per check. IDs look like `CHK-<AREA>-<NN>`, for example `CHK-ADD-01`.
+- Describe what someone could observe, not how the code does it.
+- Say how it will be checked and what evidence proves it: command output with exit code, a response body, a screenshot path, a workflow run ID, a file and line.
+- Include failure cases: bad input, missing data, a service that is down.
+- Say who checks it: `reviewer` (code-level) or `tester` (behaviour).
+- Small projects usually need 3 to 8 checks per task.
+
+### 3b. Tasks and milestones
+
+1. Split the work into tasks one worker can finish with full attention in one run. A good task has one deliverable, a clear file or area scope, and at least one check.
+2. Group tasks into milestones. A milestone ends where it is worth stopping to check. Small projects need one.
+3. Every check must belong to at least one task, and every task must claim at least one check.
+4. Create `tasks/T-NNN.md` for each task, status `todo`.
+5. Fill in `PLAN.md`: approach, milestones, task board, risks, open questions.
+
+### 3c. Cost estimate
+
+Agent runs = tasks + 3 per milestone (reviewer, tester, drift checker) + 2 (plan and final drift checks), plus about 30% for fixes. Put it in `PLAN.md`.
+
+### 3d. Drift check on the plan
+
+Start a `watchkeeper-drift-checker` with `INTAKE.md`, `STANDING-ORDERS.md`, `CONTRACT.md` and `PLAN.md`. It checks the plan does what the user asked: nothing missing, nothing extra. Save its report to `reports/drift-plan.md` and fix anything it flags before showing the plan.
+
+### 3e. Approval
+
+Show the user, in chat: the approach in three or four sentences, the milestones, the task list, the number of checks, the cost estimate, open questions, and the drift checker's verdict. Ask them to approve, change or stop. Don't start phase 4 until they approve. Record the approval in `PLAN.md`, `STANDING-ORDERS.md` and `LOG.md` (`plan_approved`).
+
+After approval, tell the user they can leave it running: `/watchkeeper continue unattended` in this window, or the `run-unattended` script installed in `~/.claude/watchkeeper/scripts/` for a background run. Anything they type after `continue unattended` becomes night orders for that run (see "Unattended mode").
+
+If the project is a git repository, create a branch `wk/<short-slug>` from the current branch now. Workers commit there. Nobody pushes or merges without the user's go-ahead. If the repository has no commits yet, ask the user to make a first commit before you branch.
+
+## Phase 4: Build
+
+Run tasks in dependency order, one worker at a time.
+
+For each task:
+
+1. Write `briefs/T-NNN.md` from the template (see "Writing a brief").
+2. Set the task to `in_progress`. Log `task_started`.
+3. Start a `watchkeeper-worker` with the whole brief as its prompt.
+4. When it returns, read its handoff. Check the handoff is complete and the claimed commits exist. Don't judge whether the work is right; that is the checkers' job.
+5. Set the task to `in_review` if the worker says it is complete, or `blocked` if it is stuck. Log `task_finished` with the worker's status.
+6. If the worker found something that changes the plan: adjust tasks yourself if it stays inside the approved scope and contract; take it to the user if it changes the goal, the contract, or the cost by more than about 30%.
+7. Update `STATUS.md` and post one status line.
+
+For read-only questions, start a `watchkeeper-researcher` rather than researching yourself. Research may run in parallel.
+
+### Writing a brief
+
+The worker sees only the brief, the repo and the files the brief names. Write for a capable stranger.
+
+- Goal: one or two sentences on what this task delivers and why. Start with the project goal from `INTAKE.md` in one line, so every worker knows the course it is working to.
+- Context: what the worker needs that isn't obvious from the repo. Paste decisions, constraints and findings. Never write "as discussed".
+- Scope: the files or areas it may change, and what is out of scope.
+- Checks: paste the full rows from `CONTRACT.md`, not just the IDs.
+- Commands to run before handing off.
+- Standing orders, and any current night orders, from `STANDING-ORDERS.md` that apply.
+- Stop conditions: report back when done, when blocked, or on finding something that changes the plan. Never ask the user directly.
+- The handoff path: `.watchkeeper/handoffs/T-NNN-R.md`, where R is the run number for this task.
+
+Keep a brief under about 150 lines. If it needs more, split the task.
+
+## Phase 5: Check
+
+Run at the end of each milestone, once every task in it is `in_review`.
+
+1. Start a `watchkeeper-reviewer` with: the milestone's checks marked `reviewer`, the commit range, the handoff paths, and the check commands from `READINESS.md`.
+2. Start a `watchkeeper-tester` with: the checks marked `tester`, how to start and use the system, test data, and the evidence each check needs. Don't point it at the code.
+3. Start a `watchkeeper-drift-checker` with: `INTAKE.md`, `STANDING-ORDERS.md`, `CONTRACT.md`, `PLAN.md`, the milestone's handoffs, and the output of `git diff --stat` for the milestone.
+4. Save each report unedited to `reports/M<n>-<round>-review.md`, `reports/M<n>-<round>-test.md` and `reports/M<n>-<round>-drift.md`. Log `check_finished` with pass, fail and blocked counts.
+5. For each failed or blocked check:
+   - Fixable: create a fix task (title starting `Fix:`) that claims the failed checks, with the checker's evidence pasted into its brief. Log `fix_created`.
+   - Needs the user (a decision, credentials, access): add it to **Waiting on you**.
+6. Act on the drift checker's verdict (see "Keeping it on course").
+7. Run the fix tasks (phase 4), then check again. Re-run only the failed checks plus anything the fixes touched.
+8. After 3 rounds on the same milestone, stop and take the remaining failures to the user with the evidence.
+9. When everything in the milestone passes, set its tasks to `done`.
+
+These checks run alongside the project's own tests and CI, not instead of them.
+
+## Phase 6: Hand back
+
+1. Run a final `watchkeeper-drift-checker` over the whole run. Save it to `reports/drift-final.md`.
+2. Give the user a short summary: what was built, the check results with links to reports, anything that was only self-checked or needs a manual check, the drift checker's verdict, open decisions, and known gaps.
+3. Say what they need to do: review the branch, merge, deploy, or run a manual check.
+4. Log `handed_back`, update `STATUS.md`, and wait. Merging, pushing and deploying are the user's.
+
+## Phase 7: Retro
+
+Fill in `RETRO.md`. Look for repeated problems: briefs that missed context, vague checks, tasks that were too big, checks that couldn't run, drift that got caught. For each, propose one concrete rule and where it belongs (this skill, the project's `AGENTS.md`, or a template). Apply only the ones the user accepts. Fill in the scorecard numbers so runs can be compared (see `evals/` in the Watchkeeper repo).
+
+## Keeping the record (telemetry)
+
+The user should be able to see what happened without asking you.
+
+- `STATUS.md` is the dashboard. Rewrite it after every step: the goal in one line, current phase, task board summary, check results so far, agent runs against the estimate, the last few events, and **Waiting on you**.
+- `LOG.md` is append-only. Add one row per event, never edit old rows. Event types: `run_started`, `run_resumed`, `question_asked`, `plan_approved`, `task_started`, `task_finished`, `check_finished`, `fix_created`, `drift_check`, `waiting_on_user`, `budget_warning`, `night_orders`, `paused`, `handed_back`.
+- Use the real current time from the system (run `date` or the equivalent) for timestamps. Never guess times.
+- `runs/` and `telemetry/` are written by scripts and hooks. Read them when summarising, but never edit them.
+
+## Keeping it on course (drift)
+
+Drift is the work slowly moving away from what the user asked for: features nobody asked for, rules quietly broken, the contract edited without approval, or the real goal forgotten while tasks get ticked off.
+
+The drift checker looks for this at four points: the plan (3d), every milestone (phase 5), every three tasks in unattended mode, and hand back. Its verdicts:
+
+| Verdict | Meaning | What you do |
+|---|---|---|
+| `on_course` | The work matches the goal, the contract and the standing orders | Carry on |
+| `minor_drift` | Small problems you can correct within the approved plan | Fix them with tasks or brief changes, log `drift_check` with what you changed, carry on |
+| `off_course` | The goal, contract or a standing order is at risk, or the work needs a decision | Stop, put it under **Waiting on you**, wait for the user |
+
+Never argue with the drift checker by editing the contract or the intake to make the work fit. Changing the course needs the user.
+
+## Unattended mode (night orders)
+
+Unattended means the user has approved the plan and walked away. You keep working without check-ins and stop only when you must. On a ship, the captain leaves night orders before going below: what to do tonight, and when to wake them. This is the same.
+
+Before starting:
+
+1. Confirm `PLAN.md` is approved. If it isn't, write the reason under **Waiting on you** in `STATUS.md` and stop.
+2. Read `STANDING-ORDERS.md` in full, including "Wake the captain if" and "Night orders".
+3. If the user added text after `continue unattended`, that text is their night orders for this run. Write it under "Night orders" with today's date, replacing older night orders, and log `night_orders`.
+4. Night orders can only narrow what you may do: stop earlier, stay out of an area, spend less. Anything that would widen it (skipping checks, allowing a merge or push, changing the contract) needs the user while they are present. Note it under **Waiting on you** and carry on under the normal rules.
+
+While unattended:
+
+- Follow the night orders as well as the standing orders.
+- Don't post status lines in chat. Keep `STATUS.md` and `LOG.md` current instead.
+- Run a drift check every three completed tasks, as well as at milestones.
+- Don't ask questions mid-task. If a decision is needed and the task can't continue without it, write it under **Waiting on you**, set that task to `blocked`, and move on to any task that doesn't depend on it.
+
+Stop, log `paused` with the reason, and leave **Waiting on you** filled in when:
+
+- Anything under "Wake the captain if" in `STANDING-ORDERS.md` happens, or the night orders say to stop.
+- The drift checker returns `off_course`.
+- A change to the goal, contract or a standing order would be needed.
+- Something irreversible or outside the agents' permissions is needed (merge, push, deploy, delete, spend, contact someone, credentials).
+- A milestone fails its checks 3 times.
+- Agent runs pass the estimate by about 30%, or the run's budget runs out.
+- Nothing else can be worked on until the user answers.
+- All work is done: do phase 6 and stop.
+
+## Failure handling
+
+| Situation | What to do |
+|---|---|
+| A worker returns without a handoff | Re-run once with the same brief plus "write the handoff before finishing". If it fails again, set `blocked` and tell the user. |
+| A worker changed files outside its scope | Don't build on it. Tell the user what changed and ask before reverting anything. |
+| A worker asks a question in its handoff | Answer from `STANDING-ORDERS.md` or `INTAKE.md` if they settle it, and log the answer. Otherwise ask the user. |
+| A checker can't run the system | Mark those checks `blocked`, not failed. Raise it with the user, saying what is missing. |
+| A task keeps failing the same check | After two fix attempts, split the task or ask the user whether the check is right. |
+| Cost or time runs past the estimate by about 30% | Pause, log `budget_warning`, and tell the user before continuing. |
+| The user changes the goal mid-run | Pause, update `INTAKE.md` and the contract, and get approval before continuing. |
+
+## Models
+
+The main session's model is yours. Planning, writing the contract and writing briefs need the most judgement, so a strong model pays off here. Workers can often use a cheaper, faster model. The reviewer, tester and drift checker need careful instruction-following more than creativity. Each agent's model is one line at the top of its file.

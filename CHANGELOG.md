@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 (12 December 2026)
+
+- Branding: a brass lantern on navy is now the Watchkeeper logo and page icon, in place of the starter idea wheel. The header image and the Start here page show the crew as simple paper figures: you, the orchestrator, workers and checkers. The wheel now appears only in the "spin for an idea" step.
+
 ## 0.4.1 (12 December 2026)
 
 - New: a Start here page (`docs/index.html`) for people who haven't done this before. It walks through setting up Claude Code, Git and Watchkeeper, has the starter idea wheel, shows the commands to start a first project with copy buttons, and links to the **Tried it** form. It's published with GitHub Pages.

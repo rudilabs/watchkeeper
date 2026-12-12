@@ -37,14 +37,17 @@
   /* Top bar */
   .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
-  .brand img { width: 30px; height: 30px; }
+  .brand img { width: 34px; height: 34px; }
   .top nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: .95rem; }
   .top nav a:hover { color: var(--text); }
 
   /* Hero */
   .hero { padding: 40px 0 34px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
+  .hero-grid img { width: 100%; height: auto; }
+  @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .hero-grid img { max-width: 460px; } }
   .eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; max-width: 20em; text-wrap: balance; }
+  .hero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; max-width: 20em; text-wrap: balance; }
   .lede { color: #c7d1e0; font-size: 1.12rem; max-width: 38em; margin: 0 0 28px; }
   .path { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 720px) { .path { grid-template-columns: 1fr 1fr; } }
@@ -147,9 +150,14 @@
   </header>
 
   <section class="hero">
-    <p class="eyebrow">Start here</p>
-    <h1>Hand an idea to a crew of AI agents.</h1>
-    <p class="lede">Watchkeeper plans the work, hands it out, checks it with evidence and keeps a log. You approve the plan, and it wakes you when a decision is yours. A first project takes about 30 to 60 minutes. You don't need to know how to code.</p>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Start here</p>
+        <h1>Hand an idea to a crew of AI agents.</h1>
+        <p class="lede">Watchkeeper plans the work, hands it out, checks it with evidence and keeps a log. You approve the plan, and it wakes you when a decision is yours. A first project takes about 30 to 60 minutes. You don't need to know how to code.</p>
+      </div>
+      <img src="images/crew.svg" alt="The crew: you, the captain; the orchestrator, who plans and never builds; workers, one task each; and checkers, who test with evidence.">
+    </div>
     <ol class="path">
       <li><a href="#setup"><span class="num">1</span> Get set up</a></li>
       <li><a href="#spin"><span class="num">2</span> Spin for an idea</a></li>

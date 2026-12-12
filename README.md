@@ -120,6 +120,7 @@ Already have an earlier version? Download the new one and run the same install c
 | `/watchkeeper continue unattended` | Keeps working without check-ins until it needs you or finishes |
 | `/watchkeeper continue unattended, <night orders>` | The same, with limits for this run only, for example `stop after milestone 1` or `don't touch the database` |
 | `/watchkeeper status` | Tells you where things are, without doing any work |
+| `/watchkeeper feedback` | Drafts a note on how Watchkeeper went and, if you say yes, sends it to this project |
 
 ## What it creates in your project
 
@@ -161,7 +162,7 @@ Watchkeeper combines long-standing practices from software and quality work: the
 
 ## Contributing
 
-Tried it? Open an issue and pick the **Tried it** form. Short reports are fine, and the ones where it got stuck help most. Pull requests are welcome too. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Tried it? The easiest way to tell us is to say yes when Watchkeeper offers to send feedback at the end of a run, or type `/watchkeeper feedback` any time. It shows you the note first and leaves your project's details out. You can also open an issue with the **Tried it** form. Pull requests are welcome too. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

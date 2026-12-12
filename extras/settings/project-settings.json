@@ -16,7 +16,9 @@
       "Bash(git branch *)",
       "Bash(git switch *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(gh auth status)",
+      "Bash(gh auth status *)"
     ],
     "deny": [
       "Bash(git push *)",

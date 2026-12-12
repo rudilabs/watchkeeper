@@ -12,6 +12,7 @@ Lookup tables for files, agents, statuses, events, commands and terms.
 | `/watchkeeper continue unattended` | Resumes without check-ins until a stop condition |
 | `/watchkeeper continue unattended, <night orders>` | The same, with limits for this run only |
 | `/watchkeeper status` | Summarises `STATUS.md` and recent events; does no work |
+| `/watchkeeper feedback` | Drafts a short note about how Watchkeeper went, shows it to you, and sends it to the Watchkeeper project as a public issue if you say yes |
 | `run-unattended.sh [budget] ["night orders"]` / `run-unattended.ps1 -Budget n -NightOrders "..."` | Runs `continue unattended` in the background with a spending cap and optional night orders |
 
 ## Files in `.watchkeeper/`
@@ -82,6 +83,7 @@ One writer per file. Nobody edits a file someone else owns.
 | `night_orders` | Night orders for an unattended run were recorded |
 | `paused` | An unattended run stopped, with the reason |
 | `handed_back` | The work is ready for your review |
+| `feedback_sent` | You sent feedback about Watchkeeper to its GitHub project |
 
 ## IDs
 

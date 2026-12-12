@@ -17,6 +17,7 @@ Rules for AI agents (and people) editing this repository. These are not rules fo
 
 - A rule lives in one place. If you change a rule, search the repo for every mention and update them all, including the docs. The one exception is the command and scratch-file rules: agents can't read the skill's files, so each agent file carries its own copy. Keep those copies in step with `ORCHESTRATION.md`, "Commands, agents and scratch files".
 - `VERSION` in the skill folder matches the newest entry in `CHANGELOG.md`. Update both together.
+- Feedback goes to `rudilabs/watchkeeper`. That name is in `ORCHESTRATION.md` ("Sending feedback") and `feedback-link.mjs`; change both together.
 - Agent names say what the agent does, in plain words (worker, reviewer, tester). Don't give agents nicknames that a beginner would have to look up.
 - Template headings and field names are a format. Rename one only together with every file that refers to it.
 - Check statuses, task statuses, verdicts and event names are listed in `docs/reference.md`. Keep that table and the skill in step.

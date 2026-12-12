@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (12 December 2026)
+
+- New: one-yes feedback. At the end of a run, Watchkeeper offers to send a short note about how Watchkeeper itself went: the version, how far it got, what was confusing, and any proposed changes to Watchkeeper. It shows the note first, leaves the project's details out, and files it as a public issue only when the user says yes. With the GitHub CLI signed in it files the issue directly; otherwise it gives a link that opens the issue already filled in. Unattended runs never send anything.
+- New command: `/watchkeeper feedback`, for sending feedback at any point, including when a run is stuck.
+- Safe settings allow `gh auth status`, so Watchkeeper can check whether the GitHub CLI is signed in.
+- CONTRIBUTING: easier ways in, including pull requests made by Claude Code. Doc fixes no longer need eval scorecards.
+- These changes haven't been run against an eval task yet.
+
 ## 0.4.2 (12 December 2026)
 
 - Branding: a brass lantern on navy is now the Watchkeeper logo and page icon, in place of the starter idea wheel. The header image and the Start here page show the crew as simple paper figures: you, the orchestrator, workers and checkers. The wheel now appears only in the "spin for an idea" step.

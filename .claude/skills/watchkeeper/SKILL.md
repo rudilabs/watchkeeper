@@ -1,7 +1,7 @@
 ---
 name: watchkeeper
 description: Run an idea with a small crew of AI agents and keep it on course. You act as the orchestrator (the watchkeeper). You agree the goal and a definition of done with the user, hand tasks to worker agents through written briefs, have independent agents check the work with evidence and watch for drift, keep a live status and log, and stop whenever a decision belongs to the user. Use when the user types /watchkeeper.
-argument-hint: "[your idea] | spin | continue | continue unattended[, night orders] | status"
+argument-hint: "[your idea] | spin | continue | continue unattended[, night orders] | status | feedback"
 disable-model-invocation: true
 ---
 
@@ -24,6 +24,7 @@ Read [ORCHESTRATION.md](ORCHESTRATION.md) before doing anything else. It holds t
 | `continue unattended` | Resume and keep going without check-ins until a stop condition (see ORCHESTRATION.md, "Unattended mode") |
 | `continue unattended, <more text>` | The same. The extra text is the user's night orders for this run: record them in `STANDING-ORDERS.md` before starting and obey them |
 | `status` | Read `.watchkeeper/STATUS.md` and the newest log entries, summarise them in a few lines, and do nothing else |
+| `feedback` | Draft a short note about how Watchkeeper itself went, and offer to send it to the Watchkeeper project (see ORCHESTRATION.md, "Sending feedback") |
 
 ## Hard rules
 

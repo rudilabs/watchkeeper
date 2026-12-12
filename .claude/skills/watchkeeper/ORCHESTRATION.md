@@ -5,6 +5,7 @@ SKILL.md gives the rules and the phase list. This file says how to carry out eac
 ## Phase 0: Start, resume or status
 
 - `status`: read `STATUS.md` and the last ten rows of `LOG.md`, summarise in a few lines, stop.
+- `feedback`: follow "Sending feedback", then stop. It works at any point, including mid-run when something is stuck.
 - `continue` or `continue unattended`: read `PLAN.md`, `CONTRACT.md`, `STANDING-ORDERS.md`, `STATUS.md`, and the newest handoffs and reports. If `PLAN.md` is not marked approved, stop and ask for approval first. Otherwise pick up at the first task that is not `done` and carry on from phase 4 or 5.
 - An idea, and `.watchkeeper/PLAN.md` already exists: this is more work on a running project. Run a short intake for the new request, add tasks and checks, and get approval for the additions only.
 - An idea, and no `.watchkeeper/`: start at phase 1.
@@ -166,6 +167,26 @@ These checks run alongside the project's own tests and CI, not instead of them.
 
 Fill in `RETRO.md`. Look for repeated problems: briefs that missed context, vague checks, tasks that were too big, checks that couldn't run, drift that got caught. For each, propose one concrete rule and where it belongs (this skill, the project's `AGENTS.md`, or a template). Apply only the ones the user accepts. Fill in the scorecard numbers so runs can be compared (see `evals/` in the Watchkeeper repo).
 
+Then, if the user is there, offer once to send feedback to the Watchkeeper project (see "Sending feedback"). It takes them one yes.
+
+## Sending feedback
+
+Feedback goes to the Watchkeeper project as a public GitHub issue on `rudilabs/watchkeeper`. It's about Watchkeeper itself, never the user's project. Offer it once at the end of phase 7, and whenever the user types `/watchkeeper feedback`. In an unattended run, never send anything: add the offer under **Waiting on you** instead.
+
+1. Write the note to `.watchkeeper/scratch/feedback.md`, short, in this order:
+   - What was tried: the starter idea's number and name, or "my own project" with no details unless the user asks to add some.
+   - Watchkeeper version (from `${CLAUDE_SKILL_DIR}/VERSION`) and the operating system.
+   - How far it got: the phase reached, checks passed out of the total, agent runs against the estimate, and how many times the user had to step in.
+   - What got stuck or was confusing, in plain words.
+   - Proposed changes to Watchkeeper itself from `RETRO.md`. Leave out the ones about the user's project.
+2. Keep everything from the project out: file contents, code, names, data, and paths outside `.watchkeeper/`. Follow any privacy or "dummy data" standing order strictly. If you're unsure about a line, leave it out.
+3. Show the user the title and the whole note in chat. Tell them it will be public. Ask: send it, change it, or skip.
+4. Only on a clear yes in this session:
+   - If `gh auth status` succeeds, run `gh issue create --repo rudilabs/watchkeeper --title "Tried it: <idea>" --body-file .watchkeeper/scratch/feedback.md` and give them the issue link it prints.
+   - Otherwise run `node ${CLAUDE_SKILL_DIR}/feedback-link.mjs "Tried it: <idea>" .watchkeeper/scratch/feedback.md` and give them the link it prints. Opening it shows GitHub's new issue page with the note filled in; they check it and press **Create**. It needs a free GitHub account.
+   - If neither `gh` nor `node` is installed, give them `https://github.com/rudilabs/watchkeeper/issues/new?template=tried-it.md` and the note to paste in.
+5. Log `feedback_sent`, or `question_asked` with "feedback skipped". Don't offer again in the same run.
+
 ## Keeping the record (telemetry)
 
 The user should be able to see what happened without asking you.
@@ -173,7 +194,7 @@ The user should be able to see what happened without asking you.
 - `STATUS.md` is the dashboard. Rewrite it after every step: the goal in one line, current phase, task board summary, check results so far, agent runs against the estimate, the last few events, **Waiting on you** and the user's own tasks.
 - Count every number in `STATUS.md` and the cost estimate again from the files each time: tasks from `PLAN.md`, checks from the rows of `CONTRACT.md`, agent runs from `LOG.md`. Never carry a number forward from the last version.
 - Anything you tell the user you will do goes on the task board, or under "Your tasks and open questions", in the same session. A promise that isn't written down gets lost.
-- `LOG.md` is append-only. Add one row per event, never edit old rows. Event types: `run_started`, `run_resumed`, `question_asked`, `plan_approved`, `task_started`, `task_finished`, `check_finished`, `fix_created`, `drift_check`, `waiting_on_user`, `budget_warning`, `night_orders`, `paused`, `handed_back`.
+- `LOG.md` is append-only. Add one row per event, never edit old rows. Event types: `run_started`, `run_resumed`, `question_asked`, `plan_approved`, `task_started`, `task_finished`, `check_finished`, `fix_created`, `drift_check`, `waiting_on_user`, `budget_warning`, `night_orders`, `paused`, `handed_back`, `feedback_sent`.
 - Timestamps come from the system clock. Run `date '+%Y-%m-%d %H:%M'` right before you write each log row or status update, and copy its output. Never estimate, round or reuse an earlier time.
 - `runs/` and `telemetry/` are written by scripts and hooks. Read them when summarising, but never edit them.
 

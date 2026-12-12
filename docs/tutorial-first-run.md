@@ -4,6 +4,8 @@ In this tutorial you'll pick a small starter project and watch Watchkeeper build
 
 You don't need to know how to code. The point is to watch how Watchkeeper runs.
 
+This tutorial uses the terminal. If you'd rather not, the [Start here page](https://rudilabs.github.io/watchkeeper/) does the same first run in the Claude desktop app, with no commands to type.
+
 ## Before you start
 
 You need:

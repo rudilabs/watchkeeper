@@ -73,13 +73,17 @@ While it works, `.watchkeeper/STATUS.md` shows where things are. This is the one
 
 ## What you need
 
-- [Claude Code](https://code.claude.com/docs/en/overview) installed and signed in.
+- Claude Code, signed in. The easiest way is the **Code** tab in the [Claude desktop app](https://code.claude.com/docs/en/desktop-quickstart), which needs a paid Claude plan. The terminal version works too.
 - [Git](https://git-scm.com/downloads). Watchkeeper does its work on a separate branch, so your main code stays safe.
 - A project folder. A brand-new empty one is best for your first run.
 
-No coding experience is needed to follow the tutorial, but you'll be typing commands into a terminal.
+No coding experience is needed. With the desktop app you don't need a terminal either: the [Start here page](https://rudilabs.github.io/watchkeeper/) gives you one message to paste, and Claude installs Watchkeeper for you.
 
 ## Quick start
+
+**Easiest, no terminal:** follow the [Start here page](https://rudilabs.github.io/watchkeeper/). You open a practice folder in the Claude app's Code tab and paste one message, and Claude installs Watchkeeper.
+
+**In the terminal:**
 
 1. Download this repo (green **Code** button, then **Download ZIP**) and unzip it, or `git clone` it.
 2. Install it from inside the unzipped folder:

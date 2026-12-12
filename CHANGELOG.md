@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 (12 December 2026)
+
+- The Start here page now leads with the Claude desktop app instead of the terminal, after a first tester didn't know how to begin. You install the app and Git, open a practice folder in the **Code** tab, and paste one message: Claude downloads Watchkeeper, installs it, and gets the folder ready. The terminal steps are still there under "Prefer the terminal?".
+- The README's Quick start and the tutorial point to that route.
+- The setup message hasn't been tried end to end on a new computer yet.
+
 ## 0.5.0 (12 December 2026)
 
 - New: one-yes feedback. At the end of a run, Watchkeeper offers to send a short note about how Watchkeeper itself went: the version, how far it got, what was confusing, and any proposed changes to Watchkeeper. It shows the note first, leaves the project's details out, and files it as a public issue only when the user says yes. With the GitHub CLI signed in it files the issue directly; otherwise it gives a link that opens the issue already filled in. Unattended runs never send anything.

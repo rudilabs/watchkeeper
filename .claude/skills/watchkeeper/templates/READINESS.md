@@ -7,6 +7,7 @@ Can agents build, check and run this project without a person stepping in? Mark 
 | Area | Question | Answer | Command or note | Needed by |
 |---|---|---|---|---|
 | Build | Does one command install everything and build it? | | | Workers |
+| Runtimes and tools | Is every language and tool the checks will use installed (for example `node`, `python`, `pwsh`, a test runner)? Check each with `which` or `where`, and note the version. | | | Workers, reviewer, tester |
 | Tests | Does one command run the tests? | | | Reviewer |
 | Lint and types | Can a linter or type checker run from the command line? | | | Reviewer |
 | Running it | Does one command start it locally, or is there a safe way to trigger it (for a hosted workflow: a test trigger or webhook)? | | | Tester |

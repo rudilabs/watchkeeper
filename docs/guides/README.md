@@ -6,6 +6,7 @@ Short, practical guides for getting one thing done.
 |---|---|
 | [Writing a good idea](writing-a-good-idea.md) | Get a better plan from your first message |
 | [Running unattended](running-unattended.md) | Leave it working while you're away, safely |
+| [Projects with private data](private-data.md) | Keep real data away from agents and out of git, or move an existing plan in |
 | [Keeping it on course](keeping-it-on-course.md) | Understand and act on drift reports |
 | [Checking quality](checking-quality.md) | Write good checks and read the reports |
 | [Seeing what happened](seeing-what-happened.md) | Use the status, log, hooks and usage telemetry |

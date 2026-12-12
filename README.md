@@ -8,7 +8,7 @@ Watchkeeper does the same for AI agent work, and you're the captain. You say whe
 
 It's a set of plain Markdown files: one skill, five agents and thirteen templates. There's no server, no database and no new tool to learn. It runs in [Claude Code](https://code.claude.com/docs/en/overview) today.
 
-> **Status: early.** It has finished its first real run end to end: a practice recipe book page, built and checked in about 20 minutes with all 15 checks passing. That run found eight things to fix, now fixed in 0.3. Expect more rough edges, and please report them.
+> **Status: early.** It has finished its first real run end to end: a practice recipe book page, built and checked in about 20 minutes with all 15 checks passing. That run found eight things to fix, now fixed in 0.3. A second run, on a real project with private data, found more, now fixed in 0.4. Expect more rough edges, and please report them.
 
 ## Who it's for
 
@@ -98,6 +98,10 @@ No coding experience is needed to follow the tutorial, but you'll be typing comm
 
 The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this step by step, with what to expect at each stage.
 
+### Updating
+
+Already have an earlier version? Download the new one and run the same install command again (with `--project` if you installed it into one project). It replaces Watchkeeper's own files and nothing else. Then restart Claude Code. Your projects' `.watchkeeper/` folders aren't touched. New template sections apply to new projects; an existing project carries on with its files as they are. [CHANGELOG.md](CHANGELOG.md) lists what changed.
+
 ## Commands
 
 | Type this | What happens |
@@ -126,9 +130,9 @@ Everything is plain text you can open and read.
 
 ## Stay safe
 
-- Use dummy data. Never give agents real customer, patient or personal records, passwords or API keys.
+- Use dummy data. Never give agents real customer, patient or personal records, passwords or API keys. If your project has private data, read [Projects with private data](docs/guides/private-data.md) first.
 - Use safe permission defaults. Copy [extras/settings/project-settings.json](extras/settings/project-settings.json) into your project as `.claude/settings.json`. It blocks pushing, merging and reading `.env` files.
-- Review before you merge. Watchkeeper never merges or pushes. That's your call.
+- Review before you merge. Watchkeeper never merges or pushes. That's your call: when you say to push, it gives you the command to type.
 - Watch the cost. Every agent run uses tokens. The plan shows an estimate before you approve, and unattended runs take a budget cap.
 
 ## Documentation
@@ -149,7 +153,7 @@ Watchkeeper combines long-standing practices from software and quality work: the
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Tried it? Open an issue and pick the **Tried it** form. Short reports are fine, and the ones where it got stuck help most. Pull requests are welcome too. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

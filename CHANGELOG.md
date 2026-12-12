@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 (12 December 2026)
+
+Fixes from the second real run: an existing personal project with private data, moved in from planning notes kept elsewhere. Its first task built test data and passed 7 of 7 checks. The run and the move found the gaps below. These changes haven't been run against an eval task yet.
+
+- Agents in the foreground, for real this time. 0.3 said so, but the tool starts agents in the background unless told otherwise, and the orchestrator didn't tell it. The rule now names the setting (`run_in_background: false` in Claude Code).
+- The command rules apply to the orchestrator too. It chained `cd ... && sed` to edit its own files. Interactive auto mode let that through; an unattended run would have stopped there. Files are now changed with the edit tool, not `sed` or `echo`.
+- Pushing is the user's. The safe settings deny `git push`, so when the user says to push, the orchestrator gives the exact command to type with `!` in front. It worked this out on its own in the run; now it's written down.
+- Your own tasks get numbers. Buying a machine, answering a question or changing a setting in another app goes under "Your tasks and open questions" in `PLAN.md`, and `STATUS.md` has a "Your tasks" section. Build tasks can depend on them.
+- Promises go on the board. Anything the orchestrator tells the user it will do is written down in the same session.
+- Fresh counts. A wrong check total was carried forward twice. Every number in `STATUS.md` and the cost estimate is now counted again from `PLAN.md`, `CONTRACT.md` and `LOG.md` each time.
+- Readiness lists the runtimes and test tools the checks need, with versions.
+- New guide: [Projects with private data](docs/guides/private-data.md), including how to move an existing plan in without losing tasks or decisions.
+- README: how to update from an earlier version, and a **Tried it** issue form for people testing Watchkeeper.
+
 ## 0.3.0 (12 December 2026)
 
 Fixes from the first real end-to-end run: starter idea 7 (recipe book), run unattended in Claude Code on Windows. It finished in about 20 minutes with 15 of 15 checks passing, and found the problems below.

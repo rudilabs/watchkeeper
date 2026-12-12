@@ -9,6 +9,10 @@ Mode: <attended | unattended>
 
 <Nothing right now. | One question, with the options.>
 
+## Your tasks
+
+<None. | Task number, what, and when, from "Your tasks and open questions" in PLAN.md.>
+
 ## Progress
 
 - Tasks: <done>/<total> done, <n> in progress, <n> blocked

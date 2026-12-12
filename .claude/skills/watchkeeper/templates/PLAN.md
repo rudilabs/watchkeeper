@@ -22,6 +22,14 @@ Statuses: `todo`, `in_progress`, `in_review`, `done`, `blocked`, `canceled`. Onl
 |---|---|---|---|---|---|
 | T-001 | | todo | CHK-XXX-01 | | 0 |
 
+## Your tasks and open questions
+
+Things only you can do, and questions only you can answer. They share the task numbers, so a build task can depend on one. If the details are private, keep them in your own notes and leave only the number and a short title here.
+
+| Task | What | Status | Due |
+|---|---|---|---|
+| | | todo | |
+
 ## Risks and open questions
 
 - 

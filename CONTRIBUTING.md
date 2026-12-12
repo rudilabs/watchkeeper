@@ -4,7 +4,7 @@ Thanks for helping. Watchkeeper is young, and real-world reports are the most us
 
 ## Reporting a problem
 
-Open an issue with:
+Open an issue and pick the **Tried it** form, or write your own with:
 
 - What you asked for (the idea prompt).
 - What went wrong, and at which phase.

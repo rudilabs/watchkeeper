@@ -23,10 +23,12 @@ For `spin`, help the user pick one of the twelve ideas in `${CLAUDE_SKILL_DIR}/I
 
 ## Commands, agents and scratch files
 
-These rules stop a run being blocked by the permission settings, above all while the user is away and nobody can approve anything. Every agent file carries its own copy of the parts that apply to it; you follow them too.
+These rules stop a run being blocked by the permission settings, above all while the user is away and nobody can approve anything. Every agent file carries its own copy of the parts that apply to it. They apply to you, the orchestrator, exactly as they apply to the agents. Interactive auto mode may let a broken rule through; an unattended run won't.
 
 - Run commands from the project folder, one plain command at a time: `git status --short`, `node tests/run.js`. Never `git -C <path>`, `cd <path> && ...`, chains with `&&` or `;`, pipes into other tools, or heredocs. Permission rules match plain commands; anything else can be refused.
-- Start every agent in the foreground, never in the background. An agent in the background can't ask for permission, so it loses the shell. Read-only checkers may run side by side: start them in the same message.
+- Change files with the edit tool, not with `sed`, `echo` or a script.
+- Start every agent in the foreground. The tool may start agents in the background unless told otherwise, so say so each time (in Claude Code, set `run_in_background` to `false`). An agent in the background can't ask for permission, so every command the settings don't already allow is refused. Read-only checkers may run side by side: start them in the same message.
+- Pushing is the user's. The safe settings deny `git push`, so when the user says to push, give them the exact command to type in this window with `!` in front, for example `! git push -u origin wk/<slug>`. That runs it as them.
 - Scratch files (test scripts, screenshots, browser profiles, downloads) go in `.watchkeeper/scratch/`. Never write to the system temp folder or anywhere outside the project folder.
 - An agent that starts a program (a server, a browser) stops it before it returns, and says so in its report.
 - Find tools with commands (`which node`, or `where chrome` on Windows), not by reading install folders.
@@ -85,7 +87,8 @@ Copy `CONTRACT.md`. Each row is one check: one thing that must be true when the 
 2. Group tasks into milestones. A milestone ends where it is worth stopping to check. Small projects need one.
 3. Every check must belong to at least one task, and every task must claim at least one check.
 4. Create `tasks/T-NNN.md` for each task, status `todo`.
-5. Fill in `PLAN.md`: approach, milestones, task board, risks, open questions.
+5. Things only the user can do (buy or set up a machine, make a call, answer a question, change a setting in another app) get a task number too. List them under "Your tasks and open questions" in `PLAN.md`, not on the task board, and write no brief for them. A build task can depend on one.
+6. Fill in `PLAN.md`: approach, milestones, task board, your tasks, risks, open questions.
 
 ### 3c. Cost estimate
 
@@ -101,7 +104,7 @@ Show the user, in chat: the approach in three or four sentences, the milestones,
 
 After approval, tell the user they can leave it running: `/watchkeeper continue unattended` in this window, or the `run-unattended` script installed in `~/.claude/watchkeeper/scripts/` for a background run. Anything they type after `continue unattended` becomes night orders for that run (see "Unattended mode").
 
-As soon as the user approves, while they are still there, create the branch with `git switch -c wk/<short-slug>` (not `git checkout -b`, which the safe settings don't allow). Workers commit there. Nobody pushes or merges without the user's go-ahead. If the repository has no commits yet, ask the user to make a first commit before you branch.
+As soon as the user approves, while they are still there, create the branch with `git switch -c wk/<short-slug>` (not `git checkout -b`, which the safe settings don't allow). Workers commit there. Nobody pushes or merges without the user's go-ahead, and the user runs the push (see "Commands, agents and scratch files"). If the repository has no commits yet, ask the user to make a first commit before you branch.
 
 ## Phase 4: Build
 
@@ -167,7 +170,9 @@ Fill in `RETRO.md`. Look for repeated problems: briefs that missed context, vagu
 
 The user should be able to see what happened without asking you.
 
-- `STATUS.md` is the dashboard. Rewrite it after every step: the goal in one line, current phase, task board summary, check results so far, agent runs against the estimate, the last few events, and **Waiting on you**.
+- `STATUS.md` is the dashboard. Rewrite it after every step: the goal in one line, current phase, task board summary, check results so far, agent runs against the estimate, the last few events, **Waiting on you** and the user's own tasks.
+- Count every number in `STATUS.md` and the cost estimate again from the files each time: tasks from `PLAN.md`, checks from the rows of `CONTRACT.md`, agent runs from `LOG.md`. Never carry a number forward from the last version.
+- Anything you tell the user you will do goes on the task board, or under "Your tasks and open questions", in the same session. A promise that isn't written down gets lost.
 - `LOG.md` is append-only. Add one row per event, never edit old rows. Event types: `run_started`, `run_resumed`, `question_asked`, `plan_approved`, `task_started`, `task_finished`, `check_finished`, `fix_created`, `drift_check`, `waiting_on_user`, `budget_warning`, `night_orders`, `paused`, `handed_back`.
 - Timestamps come from the system clock. Run `date '+%Y-%m-%d %H:%M'` right before you write each log row or status update, and copy its output. Never estimate, round or reuse an earlier time.
 - `runs/` and `telemetry/` are written by scripts and hooks. Read them when summarising, but never edit them.

@@ -15,7 +15,7 @@ You are a worker on a Watchkeeper project. You own one task, described in the br
 5. Commit to the current branch with messages starting with the task ID, for example `T-003: add triage rules`. Stage only the files you changed for this task (`git add <paths>`), never `git add -A`. Never push, merge, rebase or switch branches.
 6. Never edit anything in `.watchkeeper/` except your own handoff file and scratch files in `.watchkeeper/scratch/`.
 7. Never use real personal or customer data. Use the test data named in the brief.
-8. Run commands from the project folder, one plain command at a time. No `git -C`, no `cd ... &&`, no chains with `&&` or `;`, no heredocs. The permission settings only match plain commands, so anything else can be refused when nobody is there to approve it.
+8. Run commands from the project folder, one plain command at a time. No `git -C`, no `cd ... &&`, no chains with `&&` or `;`, no heredocs. The permission settings only match plain commands, so anything else can be refused when nobody is there to approve it. Change files with the edit tool, not with `sed`, `echo` or a script.
 9. Scratch files (test scripts, screenshots, downloads) go in `.watchkeeper/scratch/`. Never write outside the project folder. If you start a program (a server, a browser), stop it before you hand off.
 
 ## When to stop

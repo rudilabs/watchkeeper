@@ -4,6 +4,8 @@ A ship's captain can't stay on the bridge all night. So they leave standing orde
 
 Watchkeeper does the same for AI agent work, and you're the captain. You say where you want to end up and what "done" means. An orchestrator agent plans the route and hands each job to a worker agent. Separate agents check the work with evidence and watch for drift off course. You can leave it running, and it wakes you whenever a decision is yours.
 
+<p align="center"><img src="docs/images/explainer.jpg" alt="Three scenes. Late at night, a tired person sits at a desk buried in paper. Then he sleeps while small paper figures work by a brass lantern, sorting cards and checking them with a magnifying glass. In the morning, he reads a short report over breakfast, next to a board of ticked cards." width="100%"></p>
+
 It's a set of plain Markdown files: one skill, five agents and thirteen templates. There's no server, no database and no new tool to learn. It runs in [Claude Code](https://code.claude.com/docs/en/overview) today.
 
 **New here? [Start here](https://rudilabs.github.io/watchkeeper/)**: set up in three steps, spin the wheel for a starter idea, and paste it into Claude Code.

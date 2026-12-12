@@ -49,6 +49,10 @@
   .eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
   .hero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; max-width: 20em; text-wrap: balance; }
   .lede { color: #c7d1e0; font-size: 1.12rem; max-width: 38em; margin: 0 0 28px; }
+  .explainer { margin: 34px 0 26px; }
+  .explainer img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+  .explainer figcaption { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; color: var(--muted); font-size: .92rem; text-align: center; }
+  @media (max-width: 620px) { .explainer figcaption { font-size: .8rem; gap: 6px; } }
   .path { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 720px) { .path { grid-template-columns: 1fr 1fr; } }
   .path a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: rgba(22,33,58,.7); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; }
@@ -163,6 +167,10 @@
       </div>
       <img src="images/crew.svg" alt="The crew: you, the captain; the orchestrator, who plans and never builds; workers, one task each; and checkers, who test with evidence.">
     </div>
+    <figure class="explainer">
+      <img src="images/explainer.jpg" width="1344" height="752" alt="Three scenes. Late at night, a tired person sits at a desk buried in paper. Then the same person sleeps while small paper figures work by a brass lantern, sorting cards and checking them with a magnifying glass. In the morning, he reads a short report over breakfast, next to a board of ticked cards.">
+      <figcaption><span>Too much on your plate</span><span>The crew keeps watch while you sleep</span><span>You check the results in the morning</span></figcaption>
+    </figure>
     <ol class="path">
       <li><a href="#setup"><span class="num">1</span> Get set up</a></li>
       <li><a href="#spin"><span class="num">2</span> Spin for an idea</a></li>

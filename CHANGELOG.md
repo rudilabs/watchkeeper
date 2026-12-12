@@ -4,6 +4,7 @@
 
 - The Start here page now leads with the Claude desktop app instead of the terminal, after a first tester didn't know how to begin. You install the app and Git, open a practice folder in the **Code** tab, and paste one message: Claude downloads Watchkeeper, installs it, and gets the folder ready. The terminal steps are still there under "Prefer the terminal?".
 - The README's Quick start and the tutorial point to that route.
+- An explainer image at the top of the Start here page and in the README: too much on your plate, the crew keeping watch while you sleep, and checking the results in the morning.
 - The setup message hasn't been tried end to end on a new computer yet.
 
 ## 0.5.0 (12 December 2026)

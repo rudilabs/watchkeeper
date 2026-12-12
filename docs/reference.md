@@ -31,6 +31,7 @@ Lookup tables for files, agents, statuses, events, commands and terms.
 | `handoffs/T-NNN-R.md` | What the worker reported, per run R | That worker |
 | `reports/` | Review, test and drift check reports | Orchestrator saves them unedited |
 | `runs/` | Raw results of unattended runs | Run script |
+| `scratch/` | Temporary files from agents: test scripts, browser profiles. `.watchkeeper/.gitignore` keeps it out of git | Any agent |
 | `telemetry/hook-events.jsonl` | Automatic event log | Hook script |
 
 One writer per file. Nobody edits a file someone else owns.

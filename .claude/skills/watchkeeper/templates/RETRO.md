@@ -1,7 +1,7 @@
 # Retro: <project name>
 
 Date: <YYYY-MM-DD>
-Watchkeeper version: <from the repo's CHANGELOG>
+Watchkeeper version: <from `${CLAUDE_SKILL_DIR}/VERSION`>
 
 ## Scorecard
 

@@ -41,6 +41,8 @@ Look at the evidence, not just the word "pass". A pass should come with command 
 
 If the readiness step finds the project can't be run or tested by an agent, it tells you before planning. Fixing that first (a start command, test data, readable logs) usually pays for itself on the first run.
 
+For web pages, a browser on your computer is usually enough. If Chrome or Edge is installed, say so when it asks, and the tester can open the page in it invisibly and click through it.
+
 ## Self-checked reports
 
 If the agents aren't installed, or the tool can't start separate agents, the orchestrator does the checking itself and marks reports `self-checked, not independent`. Treat those with more caution: they catch slips, not misunderstandings.

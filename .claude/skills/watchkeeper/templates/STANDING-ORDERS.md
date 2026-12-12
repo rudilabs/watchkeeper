@@ -14,6 +14,7 @@ The captain's rules for this project. The orchestrator writes this file from the
 
 <Rules the user has set for this project, for example "dummy data only", "never touch production", "keep the existing folder layout".>
 
+- Nothing is written outside the project folder. Scratch files go in `.watchkeeper/scratch/`.
 - 
 
 ## Wake the captain if

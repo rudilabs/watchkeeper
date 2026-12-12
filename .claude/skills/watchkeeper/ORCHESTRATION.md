@@ -21,11 +21,21 @@ For `spin`, help the user pick one of the twelve ideas in `${CLAUDE_SKILL_DIR}/I
 4. When they choose, treat the idea's prompt as their idea and carry on with Phase 1. Offer the idea's "If you're not sure" answers as suggestions in your questions; the user's own answers always win.
 5. A starter idea is a practice run. Use the full procedure even if it looks small enough for Quick mode, so the user sees every stage.
 
+## Commands, agents and scratch files
+
+These rules stop a run being blocked by the permission settings, above all while the user is away and nobody can approve anything. Every agent file carries its own copy of the parts that apply to it; you follow them too.
+
+- Run commands from the project folder, one plain command at a time: `git status --short`, `node tests/run.js`. Never `git -C <path>`, `cd <path> && ...`, chains with `&&` or `;`, pipes into other tools, or heredocs. Permission rules match plain commands; anything else can be refused.
+- Start every agent in the foreground, never in the background. An agent in the background can't ask for permission, so it loses the shell. Read-only checkers may run side by side: start them in the same message.
+- Scratch files (test scripts, screenshots, browser profiles, downloads) go in `.watchkeeper/scratch/`. Never write to the system temp folder or anywhere outside the project folder.
+- An agent that starts a program (a server, a browser) stops it before it returns, and says so in its report.
+- Find tools with commands (`which node`, or `where chrome` on Windows), not by reading install folders.
+
 ## Phase 1: Intake
 
 Aim: know what done looks like before anyone builds anything.
 
-1. Create `.watchkeeper/` with `INTAKE.md`, `STANDING-ORDERS.md`, `STATUS.md` and `LOG.md` from the templates.
+1. Create `.watchkeeper/` with `INTAKE.md`, `STANDING-ORDERS.md`, `STATUS.md` and `LOG.md` from the templates. Also create `.watchkeeper/scratch/` and a file `.watchkeeper/.gitignore` containing the single line `scratch/`, so scratch files never get committed.
 2. Read what already exists: `README`, `AGENTS.md`, `CLAUDE.md`, the folder layout, recent commits. Don't ask the user what you can find yourself.
 3. Ask at most five questions, in one numbered message. Cover only what you could not find:
    - The outcome, in their words, and how they will judge it.
@@ -49,6 +59,8 @@ Aim: find out early whether the work can be checked. A tester that can't run the
 1. Copy `READINESS.md` and go through it. Try the commands yourself where it is safe and read-only.
 2. Mark each line yes, no or unknown, with a note.
 3. If behaviour testing will be impossible (no way to run the system, no test data, no logs), tell the user now. Offer two options: make a readiness task the first task, or accept code-level checks only and say so in the contract.
+4. If a check needs something you can't confirm with a command, such as a browser for a web page, ask the user now whether it's installed and whether agents may use it.
+5. List every command the builders and checkers will need (tests, `node`, a headless browser, the project's start command). Note which ones the project settings don't allow yet. You'll show this list at approval.
 
 ## Phase 3: Plan and contract
 
@@ -85,11 +97,11 @@ Start a `watchkeeper-drift-checker` with `INTAKE.md`, `STANDING-ORDERS.md`, `CON
 
 ### 3e. Approval
 
-Show the user, in chat: the approach in three or four sentences, the milestones, the task list, the number of checks, the cost estimate, open questions, and the drift checker's verdict. Ask them to approve, change or stop. Don't start phase 4 until they approve. Record the approval in `PLAN.md`, `STANDING-ORDERS.md` and `LOG.md` (`plan_approved`).
+Show the user, in chat: the approach in three or four sentences, the milestones, the task list, the number of checks, the cost estimate, open questions, the drift checker's verdict, and any commands from phase 2 that the settings don't allow yet. Explain that an unattended run stops at the first command nobody can approve, so they should allow those commands now or stay nearby. Ask them to approve, change or stop. Don't start phase 4 until they approve. Record the approval in `PLAN.md`, `STANDING-ORDERS.md` and `LOG.md` (`plan_approved`).
 
 After approval, tell the user they can leave it running: `/watchkeeper continue unattended` in this window, or the `run-unattended` script installed in `~/.claude/watchkeeper/scripts/` for a background run. Anything they type after `continue unattended` becomes night orders for that run (see "Unattended mode").
 
-If the project is a git repository, create a branch `wk/<short-slug>` from the current branch now. Workers commit there. Nobody pushes or merges without the user's go-ahead. If the repository has no commits yet, ask the user to make a first commit before you branch.
+As soon as the user approves, while they are still there, create the branch with `git switch -c wk/<short-slug>` (not `git checkout -b`, which the safe settings don't allow). Workers commit there. Nobody pushes or merges without the user's go-ahead. If the repository has no commits yet, ask the user to make a first commit before you branch.
 
 ## Phase 4: Build
 
@@ -124,7 +136,7 @@ Keep a brief under about 150 lines. If it needs more, split the task.
 
 ## Phase 5: Check
 
-Run at the end of each milestone, once every task in it is `in_review`.
+Run at the end of each milestone, once every task in it is `in_review`. Start the checkers in the foreground (see "Commands, agents and scratch files").
 
 1. Start a `watchkeeper-reviewer` with: the milestone's checks marked `reviewer`, the commit range, the handoff paths, and the check commands from `READINESS.md`.
 2. Start a `watchkeeper-tester` with: the checks marked `tester`, how to start and use the system, test data, and the evidence each check needs. Don't point it at the code.
@@ -157,7 +169,7 @@ The user should be able to see what happened without asking you.
 
 - `STATUS.md` is the dashboard. Rewrite it after every step: the goal in one line, current phase, task board summary, check results so far, agent runs against the estimate, the last few events, and **Waiting on you**.
 - `LOG.md` is append-only. Add one row per event, never edit old rows. Event types: `run_started`, `run_resumed`, `question_asked`, `plan_approved`, `task_started`, `task_finished`, `check_finished`, `fix_created`, `drift_check`, `waiting_on_user`, `budget_warning`, `night_orders`, `paused`, `handed_back`.
-- Use the real current time from the system (run `date` or the equivalent) for timestamps. Never guess times.
+- Timestamps come from the system clock. Run `date '+%Y-%m-%d %H:%M'` right before you write each log row or status update, and copy its output. Never estimate, round or reuse an earlier time.
 - `runs/` and `telemetry/` are written by scripts and hooks. Read them when summarising, but never edit them.
 
 ## Keeping it on course (drift)

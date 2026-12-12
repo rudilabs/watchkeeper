@@ -63,7 +63,7 @@ For rules that should apply every time, ask the orchestrator to add them to your
 
 Unattended runs can only do what your permissions allow. Anything else is refused, and the orchestrator records it under **Waiting on you**.
 
-1. Copy [extras/settings/project-settings.json](../../extras/settings/project-settings.json) into your project as `.claude/settings.json`. It allows Watchkeeper's own files and safe git commands, and blocks push, merge, rebase, hard reset, `rm -rf` and reading `.env` files.
+1. Copy [extras/settings/project-settings.json](../../extras/settings/project-settings.json) into your project as `.claude/settings.json`. It allows Watchkeeper's own files, safe git commands and `node`, and blocks push, merge, rebase, hard reset, `rm -rf` and reading `.env` files.
 2. Add allow rules for your project's own commands, for example its tests:
 
 ```json
@@ -73,6 +73,8 @@ Unattended runs can only do what your permissions allow. Anything else is refuse
   "Bash(python -m pytest *)"
 ]
 ```
+
+3. Read the plan before you approve it. Watchkeeper lists any commands the run will need that your settings don't allow yet, such as a test runner or a headless browser. Allow them before you leave. An unattended run stops at the first command nobody can approve.
 
 Rules use Claude Code's [permission rule syntax](https://code.claude.com/docs/en/permissions). A trailing ` *` matches the command with or without arguments. Deny rules always win over allow rules.
 

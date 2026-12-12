@@ -27,7 +27,7 @@ Use made-up data only. Don't put real customer, staff or personal details into a
 | 11 | Sales summary | Practical | Sample data and a report page | A web browser |
 | 12 | Procedure pack | Practical | Three documents | Nothing extra |
 
-Checking web pages: the tester reads the page and runs whatever checks it can. If you've connected a browser tool to Claude Code, it can also click through the page. Either way, open it yourself at the end.
+Checking web pages: if Chrome or Edge is installed, say so when Watchkeeper asks during its readiness check, and the tester can open the page in it invisibly and click through it. Otherwise the tester reads the page and runs what checks it can. Either way, open it yourself at the end.
 
 ## 1. Quiz night
 

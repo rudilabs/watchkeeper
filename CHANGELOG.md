@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 (12 December 2026)
+
+Fixes from the first real end-to-end run: starter idea 7 (recipe book), run unattended in Claude Code on Windows. It finished in about 20 minutes with 15 of 15 checks passing, and found the problems below.
+
+- Agents start in the foreground. Checkers started in the background lost shell access, because nobody could approve their commands, which cost a round of checks.
+- Plain commands only. `git -C <path>`, `cd ... &&` and chained commands don't match permission rules, so they were refused. Every agent now runs one plain command at a time from the project folder.
+- A scratch folder inside the project. Workers and the tester wrote scratch files to the system temp folder, partly because the tester's own rules said "a temporary folder". Scratch now goes in `.watchkeeper/scratch/`, which `.watchkeeper/.gitignore` keeps out of git, and agents stop any program they start.
+- The branch is created with `git switch -c` the moment the plan is approved. `git checkout -b` isn't allowed by the safe settings, and it paused the run.
+- Readiness finds tools with commands (`which`, `where`) and asks the user about anything it can't confirm, such as a browser. It also lists commands the run will need that the settings don't allow, and the approval message shows them.
+- Real timestamps. The log had made-up times; every log row now uses the output of `date` taken just before writing it.
+- Safe settings allow `node`, `which`, `where`, `git rev-parse` and `git ls-files`.
+- A `VERSION` file in the skill folder, so retros can record which version ran.
+
 ## 0.2.2 (11 December 2026)
 
 - Simpler picking: the number option (`/watchkeeper spin <number>`) is gone. You spin the wheel, or pick from the list.

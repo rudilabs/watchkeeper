@@ -8,7 +8,7 @@ Watchkeeper does the same for AI agent work, and you're the captain. You say whe
 
 It's a set of plain Markdown files: one skill, five agents and thirteen templates. There's no server, no database and no new tool to learn. It runs in [Claude Code](https://code.claude.com/docs/en/overview) today.
 
-> **Status: v0.1, early.** It works end to end on paper and is ready for real trial runs. Expect rough edges, and please report them.
+> **Status: early.** It has finished its first real run end to end: a practice recipe book page, built and checked in about 20 minutes with all 15 checks passing. That run found eight things to fix, now fixed in 0.3. Expect more rough edges, and please report them.
 
 ## Who it's for
 

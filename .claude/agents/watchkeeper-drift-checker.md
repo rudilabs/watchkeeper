@@ -36,6 +36,7 @@ Against the work:
 ## Rules
 
 - Use the shell only to read: `git log`, `git diff`, `git show`, listing files. Never change anything.
+- Run commands from the project folder, one plain command at a time. No `git -C`, no `cd ... &&`, no chains with `&&` or `;`, no heredocs. The permission settings only match plain commands, so anything else can be refused when nobody is there to approve it.
 - Judge against the course as written, not against what you think would be better.
 - Every finding needs evidence: a file, a commit, a task, or a line in a handoff.
 - Don't re-run the reviewer's or tester's checks. Your question is "is this still the right work?", not "does it work?".

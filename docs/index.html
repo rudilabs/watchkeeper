@@ -140,7 +140,20 @@
   details.terminal { padding: 16px 20px; }
   details.terminal summary { color: var(--muted); }
   details.terminal[open] summary { margin-bottom: 10px; }
-  #setup .run { grid-template-columns: 1fr; max-width: 760px; }
+  .needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  @media (max-width: 900px) { .needs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .needs { grid-template-columns: 1fr; } }
+  .need { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 16px; }
+  .need h3 { margin: 0 0 6px; font-size: 1rem; }
+  .need p { margin: 0; color: #c7d1e0; font-size: .93rem; }
+  .needs-note { margin: 14px 0 0; max-width: 60em; }
+  #need h2 { font-size: 1.3rem; }
+  .setup { max-width: 780px; }
+  .big-tabs { margin: 0 0 18px; }
+  .big-tabs button { font-size: .95rem; padding: 9px 16px; }
+  .big-tabs button .small { font-weight: 500; }
+  .big-tabs button[aria-selected="true"] .small { color: var(--accent-ink); }
+  ol.big.shared { counter-reset: s 4; }
   .feedback { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
   .feedback p { margin: 0; color: #c7d1e0; max-width: 38em; }
   .feedback .primary { text-decoration: none; display: inline-block; }
@@ -179,15 +192,30 @@
     </ol>
   </section>
 
+  <section class="step" id="need">
+    <h2>Before you start: what you'll need</h2>
+    <div class="needs">
+      <div class="need"><h3>A paid Claude plan</h3><p>Pro or higher. Claude Code, which Watchkeeper runs in, isn't in the free plan. <a href="https://claude.com/pricing">See the plans</a>. In the terminal you can use an Anthropic Console account, billed per use, instead.</p></div>
+      <div class="need"><h3>A Windows or Mac computer</h3><p>Linux works too, in the terminal. You'll install Git, which is free, during setup.</p></div>
+      <div class="need"><h3>About an hour</h3><p>Ten minutes to set up, once. A first project then takes 30 to 60 minutes, most of it waiting while the crew works.</p></div>
+      <div class="need"><h3>A web browser</h3><p>Most starter ideas build a web page. If you have Chrome or Edge, the tester can click through the page itself.</p></div>
+    </div>
+    <p class="small needs-note">Runs use a fair share of your plan's usage. If you hit a limit, Claude tells you when it resets; then type <code>/watchkeeper continue</code> to pick up where it stopped. Watchkeeper itself is free. A free GitHub account is only needed if you want to send feedback.</p>
+  </section>
+
   <section class="step" id="setup">
     <h2><span class="num">1</span> Get set up</h2>
-    <p class="intro">About ten minutes, and only once. You won't need a terminal: Claude does the technical parts. Already set up? <a href="#spin">Skip to the wheel</a>.</p>
-    <div class="run">
-      <div>
+    <p class="intro">About ten minutes, and only once. Pick the way you'd like to use Claude. Already set up? <a href="#spin">Skip to the wheel</a>.</p>
+    <div class="setup">
+      <div class="tabs big-tabs" role="tablist" aria-label="How you'll use Claude">
+        <button role="tab" id="tab-app" aria-controls="way-app" aria-selected="true">In the Claude app <span class="small">(easiest)</span></button>
+        <button role="tab" id="tab-term" aria-controls="way-term" aria-selected="false">In the terminal</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="way-app" aria-labelledby="tab-app">
         <ol class="big">
           <li>
             <h3>Get the Claude app</h3>
-            <p>Download it for <a href="https://claude.ai/claude-code/desktop-download?platform=win">Windows</a> or <a href="https://claude.ai/claude-code/desktop-download?platform=mac">Mac</a>, install it, and sign in. Watchkeeper runs in the app's <strong>Code</strong> tab, which needs a paid Claude plan (Pro or higher).</p>
+            <p>Download it for <a href="https://claude.ai/claude-code/desktop-download?platform=win">Windows</a> or <a href="https://claude.ai/claude-code/desktop-download?platform=mac">Mac</a>, install it, and sign in.</p>
           </li>
           <li>
             <h3>Install Git</h3>
@@ -201,27 +229,48 @@
             <h3>Open it in Claude</h3>
             <p>In the Claude app, click the <strong>Code</strong> tab. Under the message box, choose <strong>Local</strong>, then click the folder button, choose <strong>Open folder…</strong>, and pick your practice folder.</p>
           </li>
+        </ol>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="way-term" aria-labelledby="tab-term" hidden>
+        <ol class="big">
           <li>
-            <h3>Send Claude this message</h3>
-            <p>Copy it, paste it into the message box and press Enter. Claude downloads Watchkeeper, installs it and gets your folder ready. When it asks to run something, click <strong>Allow</strong>.</p>
-            <div class="codebox prewrap" data-label="Message for Claude"><pre>Please set me up for Watchkeeper.
+            <h3>Install Claude Code</h3>
+            <p>Follow the <a href="https://code.claude.com/docs/en/quickstart">official install guide</a>, then sign in.</p>
+          </li>
+          <li>
+            <h3>Install Git</h3>
+            <p><a href="https://git-scm.com/downloads">Download Git</a> and install it with the default settings.</p>
+          </li>
+          <li>
+            <h3>Make a practice folder</h3>
+            <p>Open a terminal and type these, one line at a time:</p>
+            <div class="codebox"><pre>mkdir watchkeeper-practice
+cd watchkeeper-practice</pre></div>
+          </li>
+          <li>
+            <h3>Start Claude Code in it</h3>
+            <div class="codebox"><pre>claude</pre></div>
+          </li>
+        </ol>
+      </div>
+      <ol class="big shared">
+        <li>
+          <h3>Send Claude this message</h3>
+          <p>Copy it, paste it into Claude and press Enter. Claude downloads Watchkeeper, installs it and gets your folder ready. When it asks to run something, allow it.</p>
+          <div class="codebox prewrap" data-label="Message for Claude"><pre>Please set me up for Watchkeeper.
 1. Download https://github.com/rudilabs/watchkeeper into a temporary folder outside this one.
 2. Run its install script for my user: install.ps1 on Windows, install.sh on Mac or Linux.
 3. Copy its extras/settings/project-settings.json into this folder as .claude/settings.json.
 4. Make this folder a Git repository with one empty first commit. If Git needs my name and email, ask me.
 5. Delete the temporary download, then tell me in one line that it's done.</pre></div>
-          </li>
-          <li>
-            <h3>Start a new session</h3>
-            <p>When Claude says it's done, start a new session in the same folder, so it loads Watchkeeper. Type <code>/</code> in the message box and you should see <code>watchkeeper</code> in the list.</p>
-          </li>
-        </ol>
-      </div>
+        </li>
+        <li>
+          <h3>Start fresh so it loads Watchkeeper</h3>
+          <p>In the app, start a new session in the same folder. In the terminal, type <code>/exit</code>, then <code>claude</code>. Type <code>/</code> and you should see <code>watchkeeper</code> in the list.</p>
+        </li>
+      </ol>
       <details class="panel terminal">
-        <summary>Prefer the terminal?</summary>
-        <p class="small">Install <a href="https://code.claude.com/docs/en/quickstart">Claude Code for the terminal</a> and <a href="https://git-scm.com/downloads">Git</a>. New to Git? Tell it your name once:</p>
-        <div class="codebox"><pre>git config --global user.name "Your Name"
-git config --global user.email "you@example.com"</pre></div>
+        <summary>Rather install it by hand?</summary>
         <p class="small"><a href="https://github.com/rudilabs/watchkeeper/archive/refs/heads/main.zip">Download Watchkeeper</a>, unzip it, open a terminal in that folder and run the install command:</p>
         <div class="tabs" role="tablist" aria-label="Your computer">
           <button role="tab" id="tab-win" aria-controls="os-win" aria-selected="true">Windows</button>
@@ -229,12 +278,7 @@ git config --global user.email "you@example.com"</pre></div>
         </div>
         <div class="tabpanel" role="tabpanel" id="os-win" aria-labelledby="tab-win"><div class="codebox" data-label="PowerShell"><pre>powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></div>
         <div class="tabpanel" role="tabpanel" id="os-mac" aria-labelledby="tab-mac" hidden><div class="codebox"><pre>bash install.sh</pre></div></div>
-        <p class="small">Then make a practice folder and start Claude Code in it:</p>
-        <div class="codebox"><pre>mkdir watchkeeper-practice
-cd watchkeeper-practice
-git init
-git commit --allow-empty -m "start"
-claude</pre></div>
+        <p class="small">Then, in your practice folder, run <code>git init</code> and <code>git commit --allow-empty -m "start"</code>.</p>
       </details>
     </div>
   </section>
@@ -270,7 +314,7 @@ claude</pre></div>
 
   <section class="step" id="start">
     <h2><span class="num">3</span> Start your project</h2>
-    <p class="intro">Back in the Claude app, in a session in your practice folder.</p>
+    <p class="intro">In Claude, in your practice folder: the app or the terminal, whichever you set up.</p>
     <div class="run">
       <div>
         <ol class="big">
@@ -292,7 +336,7 @@ claude</pre></div>
           </li>
           <li>
             <h3>Open what it built</h3>
-            <p>When it's finished, it tells you which file to open. Click the file name in Claude, or double-click it in your practice folder.</p>
+            <p>When it's finished, it tells you which file to open. Double-click it in your practice folder, or click the file name in the app.</p>
           </li>
         </ol>
         <p class="note">Claude asks before it runs some commands. Read each one, and click Allow if it looks like part of the plan. If <code>/watchkeeper</code> isn't in the list when you type <code>/</code>, start a new session or send the setup message again.</p>
@@ -610,16 +654,16 @@ document.querySelectorAll(".codebox").forEach(box => {
   box.prepend(bar);
 });
 
-// Windows or Mac tabs, starting on the one that matches this computer.
-function selectTab(id) {
-  document.querySelectorAll('[role="tab"]').forEach(t => {
-    const on = t.id === id;
+// Tabs: each tab list switches only its own panels.
+function selectTab(tab) {
+  tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]').forEach(t => {
+    const on = t === tab;
     t.setAttribute("aria-selected", on ? "true" : "false");
     document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
   });
 }
-document.querySelectorAll('[role="tab"]').forEach(t => (t.onclick = () => selectTab(t.id)));
-if (!/Win/i.test(navigator.userAgent)) selectTab("tab-mac");
+document.querySelectorAll('[role="tab"]').forEach(t => (t.onclick = () => selectTab(t)));
+if (!/Win/i.test(navigator.userAgent)) selectTab(document.getElementById("tab-mac"));
 
 document.getElementById("spin-btn").onclick = spin;
 document.getElementById("hub").onclick = spin;

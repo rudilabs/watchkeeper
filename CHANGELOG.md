@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 (12 December 2026)
+
+- Start here page: a "what you'll need" list before setup. It covers a paid Claude plan (Pro or higher, or a Console account in the terminal), a Windows or Mac computer, about an hour, a web browser, and what to do if you hit a usage limit.
+- Setup offers two equal ways, the Claude app or the terminal. Both end with the same message for Claude to paste, so Claude does the install either way. Installing by hand is still there underneath.
+
 ## 0.5.1 (12 December 2026)
 
 - The Start here page now leads with the Claude desktop app instead of the terminal, after a first tester didn't know how to begin. You install the app and Git, open a practice folder in the **Code** tab, and paste one message: Claude downloads Watchkeeper, installs it, and gets the folder ready. The terminal steps are still there under "Prefer the terminal?".

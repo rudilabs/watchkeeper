@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/images/banner.png" alt="Watchkeeper. Hand an idea to a crew of AI agents. They keep watch while you're away." width="100%"></p>
 
+**Bring your idea to life without writing a line of code.** Watchkeeper plans the work, hands it out, checks it with evidence and keeps a log, and you stay in charge of the plan and the big decisions. Start with your own idea, or spin for a starter project that takes about 30 to 60 minutes.
+
 A ship's captain can't stay on the bridge all night. So they leave standing orders: what the crew can handle alone, and when to wake the captain. The officer on watch, the watchkeeper, runs the ship by those orders, keeps the log and checks the ship's position against the planned course.
 
 Watchkeeper does the same for AI agent work, and you're the captain. You say where you want to end up and what "done" means. An orchestrator agent plans the route and hands each job to a worker agent. Separate agents check the work with evidence and watch for drift off course. You can leave it running, and it wakes you whenever a decision is yours.
@@ -8,7 +10,7 @@ Watchkeeper does the same for AI agent work, and you're the captain. You say whe
 
 It's a set of plain Markdown files: one skill, five agents and thirteen templates. There's no server, no database and no new tool to learn. It runs in [Claude Code](https://code.claude.com/docs/en/overview) today.
 
-**New here? [Start here](https://rudilabs.github.io/watchkeeper/)**: set up in three steps, spin the wheel for a starter idea, and paste it into Claude Code.
+**New here? [Start here](https://rudilabs.github.io/watchkeeper/)**: set up in three steps, then describe your own idea or spin the wheel for a starter one.
 
 > **Status: early.** It has finished its first real run end to end: a practice recipe book page, built and checked in about 20 minutes with all 15 checks passing. That run found eight things to fix, now fixed in 0.3. A second run, on a real project with private data, found more, now fixed in 0.4. Expect more rough edges, and please report them.
 
@@ -77,7 +79,7 @@ While it works, `.watchkeeper/STATUS.md` shows where things are. This is the one
 
 - Claude Code, signed in. The easiest way is the **Code** tab in the [Claude desktop app](https://code.claude.com/docs/en/desktop-quickstart), which needs a paid Claude plan. The terminal version works too.
 - [Git](https://git-scm.com/downloads). Watchkeeper does its work on a separate branch, so your main code stays safe.
-- A project folder. A brand-new empty one is best for your first run.
+- A project folder. Make a new, empty one yourself, for example on your Desktop, or ask Claude to make one for you.
 
 No coding experience is needed. With the desktop app you don't need a terminal either: the [Start here page](https://rudilabs.github.io/watchkeeper/) gives you one message to paste, and Claude installs Watchkeeper for you.
 
@@ -99,11 +101,11 @@ No coding experience is needed. With the desktop app you don't need a terminal e
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
-3. Restart Claude Code, open an empty project folder, and type:
+3. Restart Claude Code, open an empty project folder (or ask Claude to make one), and describe your idea:
    ```
-   /watchkeeper spin
+   /watchkeeper <your idea>
    ```
-   It picks one of twelve [starter ideas](.claude/skills/watchkeeper/IDEAS.md) for a first run. Or skip the wheel and describe your own idea: `/watchkeeper <your idea>`.
+   No idea yet? Type `/watchkeeper spin` and it picks one of twelve [starter ideas](.claude/skills/watchkeeper/IDEAS.md), small projects that take about 30 to 60 minutes.
 
    Prefer a proper wheel? Spin it on the [Start here page](https://rudilabs.github.io/watchkeeper/#spin) and copy the prompt:
 

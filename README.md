@@ -1,12 +1,12 @@
-# Watchkeeper
-
-**Hand an idea to a crew of AI agents. They keep watch while you're away.**
+<p align="center"><img src="docs/images/banner.png" alt="Watchkeeper. Hand an idea to a crew of AI agents. They keep watch while you're away." width="100%"></p>
 
 A ship's captain can't stay on the bridge all night. So they leave standing orders: what the crew can handle alone, and when to wake the captain. The officer on watch, the watchkeeper, runs the ship by those orders, keeps the log and checks the ship's position against the planned course.
 
 Watchkeeper does the same for AI agent work, and you're the captain. You say where you want to end up and what "done" means. An orchestrator agent plans the route and hands each job to a worker agent. Separate agents check the work with evidence and watch for drift off course. You can leave it running, and it wakes you whenever a decision is yours.
 
 It's a set of plain Markdown files: one skill, five agents and thirteen templates. There's no server, no database and no new tool to learn. It runs in [Claude Code](https://code.claude.com/docs/en/overview) today.
+
+**New here? [Start here](https://rudilabs.github.io/watchkeeper/)**: set up in three steps, spin the wheel for a starter idea, and paste it into Claude Code.
 
 > **Status: early.** It has finished its first real run end to end: a practice recipe book page, built and checked in about 20 minutes with all 15 checks passing. That run found eight things to fix, now fixed in 0.3. A second run, on a real project with private data, found more, now fixed in 0.4. Expect more rough edges, and please report them.
 
@@ -40,6 +40,10 @@ flowchart LR
 ```
 
 The heavy outlines are the points where you decide. Everything between them can run while you're away.
+
+While it works, `.watchkeeper/STATUS.md` shows where things are. This is the one from a real practice run:
+
+<p align="center"><img src="docs/images/status.png" alt="The status file from a practice run: three tasks done, 15 of 15 checks passing, and the last few events." width="560"></p>
 
 ## The team
 
@@ -94,6 +98,10 @@ No coding experience is needed to follow the tutorial, but you'll be typing comm
    /watchkeeper spin
    ```
    It picks one of twelve [starter ideas](.claude/skills/watchkeeper/IDEAS.md) for a first run. Or skip the wheel and describe your own idea: `/watchkeeper <your idea>`.
+
+   Prefer a proper wheel? Spin it on the [Start here page](https://rudilabs.github.io/watchkeeper/#spin) and copy the prompt:
+
+   <img src="docs/images/wheel-spin.gif" alt="The starter idea wheel spinning and landing on an idea, with its prompt ready to copy." width="620">
 4. Answer its questions, read the plan, and approve it if it looks right.
 
 The [first-run tutorial](docs/tutorial-first-run.md) walks through all of this step by step, with what to expect at each stage.
@@ -140,7 +148,7 @@ Everything is plain text you can open and read.
 | If you want to... | Read |
 |---|---|
 | Do your first run, step by step | [Tutorial: your first run](docs/tutorial-first-run.md) |
-| Find something to try first | [Starter ideas](.claude/skills/watchkeeper/IDEAS.md), or download the repo and open [the wheel page](docs/wheel.html) in your browser |
+| Find something to try first | The [Start here page](https://rudilabs.github.io/watchkeeper/), or the [starter ideas](.claude/skills/watchkeeper/IDEAS.md) as a list |
 | Understand how it works and why | [How Watchkeeper works](docs/how-it-works.md) |
 | Use the method without Watchkeeper | [The method on one page](docs/the-method.md) |
 | Get something specific done | [Guides](docs/guides/) |

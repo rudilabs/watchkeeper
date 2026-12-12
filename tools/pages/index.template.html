@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchkeeper: start here</title>
+<meta name="description" content="Hand an idea to a crew of AI agents. Set up, spin the wheel for a starter idea, and paste it into Claude Code.">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<!-- Built from tools/pages/index.template.html by tools/pages/build.mjs. Edit the template, not this file. -->
+<style>
+  :root {
+    --bg: #0e1726;
+    --bg2: #111c30;
+    --card: #16213a;
+    --line: #26355a;
+    --text: #e8edf5;
+    --muted: #9aa8bf;
+    --accent: #e9b949;
+    --accent-ink: #1a1405;
+    --teal: #3aafa9;
+    --code: #0b1322;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 15% 0%, #1b2a4a 0%, var(--bg) 45%) no-repeat, var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  code { font: .92em ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--text); background: #0f1a2e; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  pre code { background: none; border: 0; padding: 0; }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
+  .brand img { width: 30px; height: 30px; }
+  .top nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: .95rem; }
+  .top nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 40px 0 34px; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; max-width: 20em; text-wrap: balance; }
+  .lede { color: #c7d1e0; font-size: 1.12rem; max-width: 38em; margin: 0 0 28px; }
+  .path { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .path { grid-template-columns: 1fr 1fr; } }
+  .path a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: rgba(22,33,58,.7); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .path a:hover { border-color: var(--accent); }
+
+  /* Sections */
+  section.step { padding: 44px 0 10px; }
+  .step > h2 { display: flex; align-items: center; gap: 12px; font-size: 1.55rem; margin: 0 0 6px; letter-spacing: -.01em; }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 1rem; }
+  .path .num { width: 26px; height: 26px; font-size: .85rem; }
+  .intro { color: var(--muted); margin: 0 0 20px; max-width: 44em; }
+
+  .cards > *, .layout > *, .run > * { min-width: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card.wide { grid-column: 1 / -1; }
+  @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+  .card, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0 0 12px; color: #c7d1e0; }
+  .card .small, .small { color: var(--muted); font-size: .9rem; }
+  .card ol { margin: 0 0 12px; padding-left: 1.2em; color: #c7d1e0; }
+  .card ol li + li { margin-top: 6px; }
+  .linkbtn { display: inline-block; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; margin-bottom: 12px; }
+  .linkbtn:hover { border-color: var(--accent); }
+
+  /* Code blocks: a small bar with a label and a copy button, then the commands */
+  .codebox { margin: 8px 0 12px; background: var(--code); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .codebar { display: flex; justify-content: space-between; align-items: center; padding: 5px 6px 5px 14px; background: #132039; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+  .codebox pre { margin: 0; padding: 12px 14px; white-space: pre; overflow-x: auto; font: .9rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; color: #dfe7f3; }
+  .copy { font: 600 .78rem system-ui, sans-serif; padding: 4px 10px; border-radius: 7px; background: #1d2b49; color: var(--text); border: 1px solid var(--line); cursor: pointer; }
+  .copy:hover { border-color: var(--accent); }
+
+  .tabs { display: flex; gap: 6px; margin: 4px 0 0; }
+  .tabs button { font: 600 .85rem system-ui, sans-serif; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  /* Wheel */
+  .layout { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: 36px; align-items: start; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  .wheel-wrap { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; }
+  .wheel-wrap canvas { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 12px 40px rgba(0,0,0,.45), 0 0 0 6px #22314f, 0 0 0 9px var(--accent); }
+  .pointer { position: absolute; top: -14px; left: 50%; margin-left: -16px; transform-origin: 16px 0; width: 0; height: 0;
+    border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 30px solid var(--accent);
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); z-index: 2; }
+  .pointer.tick { animation: tick .12s ease-out; }
+  @keyframes tick { 0% { transform: rotate(0); } 40% { transform: rotate(-16deg); } 100% { transform: rotate(0); } }
+  .hub { position: absolute; inset: 41%; border-radius: 50%; background: var(--bg); border: 4px solid var(--accent); padding: 0; display: grid; place-items: center; font-weight: 700; color: var(--accent); font-size: .85rem; z-index: 2; }
+  .hub:hover { background: #1b2a4a; }
+  .hub:disabled { opacity: .8; cursor: default; }
+  .panel + .panel { margin-top: 16px; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid transparent; padding: 10px 16px; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .primary { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1.05rem; padding: 12px 22px; }
+  .primary:disabled { opacity: .6; cursor: default; }
+  .secondary { background: transparent; color: var(--text); border-color: var(--line); }
+  .secondary:hover { border-color: var(--accent); }
+  .hint { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+  .result-empty { color: var(--muted); margin: 0; }
+  .badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
+  .result h3 { margin: 6px 0 4px; font-size: 1.45rem; }
+  .meta { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
+  .result pre { white-space: pre-wrap; word-break: break-word; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0 0 10px; font: .92rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color: #dfe7f3; }
+  .unsure { color: var(--muted); font-size: .93rem; margin: 12px 0 0; }
+  .next { margin: 12px 0 0; font-weight: 600; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+  .list button { width: 100%; text-align: left; background: #0f1a2e; color: var(--text); border-color: var(--line); display: flex; gap: 10px; align-items: center; }
+  .list button:hover { border-color: var(--accent); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+
+  /* Start steps */
+  .run { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .run { grid-template-columns: 1fr; } }
+  ol.big { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  ol.big > li { counter-increment: s; position: relative; padding: 0 0 18px 42px; }
+  ol.big > li::before { content: counter(s, lower-alpha); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--teal); color: var(--teal); display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+  ol.big h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  ol.big p { margin: 0 0 6px; color: #c7d1e0; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+  .note { border-left: 3px solid var(--teal); padding: 2px 0 2px 14px; color: #c7d1e0; margin: 14px 0; }
+
+  .feedback { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .feedback p { margin: 0; color: #c7d1e0; max-width: 38em; }
+  .feedback .primary { text-decoration: none; display: inline-block; }
+
+  footer { margin: 56px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="images/mark.svg" alt=""> Watchkeeper</a>
+    <nav>
+      <a href="https://github.com/rudilabs/watchkeeper/blob/main/docs/how-it-works.md">How it works</a>
+      <a href="https://github.com/rudilabs/watchkeeper">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Start here</p>
+    <h1>Hand an idea to a crew of AI agents.</h1>
+    <p class="lede">Watchkeeper plans the work, hands it out, checks it with evidence and keeps a log. You approve the plan, and it wakes you when a decision is yours. A first project takes about 30 to 60 minutes. You don't need to know how to code.</p>
+    <ol class="path">
+      <li><a href="#setup"><span class="num">1</span> Get set up</a></li>
+      <li><a href="#spin"><span class="num">2</span> Spin for an idea</a></li>
+      <li><a href="#start"><span class="num">3</span> Start your project</a></li>
+      <li><a href="#feedback"><span class="num">4</span> Tell us how it went</a></li>
+    </ol>
+  </section>
+
+  <section class="step" id="setup">
+    <h2><span class="num">1</span> Get set up</h2>
+    <p class="intro">You only do this once. Already done it? <a href="#spin">Skip to the wheel</a>.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Claude Code</h3>
+        <p>The AI that does the work. Follow the official guide to install it, then sign in.</p>
+        <a class="linkbtn" href="https://code.claude.com/docs/en/overview">Install guide</a>
+        <p class="small">Check it worked: open a terminal and type</p>
+        <div class="codebox"><pre>claude --version</pre></div>
+      </div>
+      <div class="card">
+        <h3>Git</h3>
+        <p>Keeps every change, so the agents work on a copy and nothing is lost.</p>
+        <a class="linkbtn" href="https://git-scm.com/downloads">Download Git</a>
+        <p class="small">New to Git? Tell it your name once (any name and email are fine):</p>
+        <div class="codebox"><pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</pre></div>
+      </div>
+      <div class="card wide">
+        <h3>Watchkeeper</h3>
+        <ol>
+          <li><a href="https://github.com/rudilabs/watchkeeper/archive/refs/heads/main.zip">Download the ZIP</a> and unzip it.</li>
+          <li>Open a terminal in the unzipped folder. <span class="small">Windows: right-click inside the folder and choose Open in Terminal. Mac: open Terminal, type <code>cd</code> and a space, drag the folder onto the window, press Return.</span></li>
+          <li>Run the install command:</li>
+        </ol>
+        <div class="tabs" role="tablist" aria-label="Your computer">
+          <button role="tab" id="tab-win" aria-controls="os-win" aria-selected="true">Windows</button>
+          <button role="tab" id="tab-mac" aria-controls="os-mac" aria-selected="false">Mac or Linux</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="os-win" aria-labelledby="tab-win"><div class="codebox" data-label="PowerShell"><pre>powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></div>
+        <div class="tabpanel" role="tabpanel" id="os-mac" aria-labelledby="tab-mac" hidden><div class="codebox"><pre>bash install.sh</pre></div></div>
+        <p class="small">Then close Claude Code if it's open, and start it again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="spin">
+    <h2><span class="num">2</span> Spin for an idea</h2>
+    <p class="intro">Twelve small practice projects: fun, interesting and practical. Spin the wheel, or open the list and pick one yourself.</p>
+    <div class="layout">
+      <div>
+        <div class="wheel-wrap">
+          <div class="pointer" id="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" width="880" height="880" role="img" aria-label="A wheel with 12 starter ideas"></canvas>
+          <button class="hub" id="hub" aria-label="Spin the wheel">SPIN</button>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <button class="primary" id="spin-btn">Spin the wheel</button>
+          <p class="hint">Or open the list below and pick one yourself.</p>
+        </div>
+        <div class="panel result" aria-live="polite" id="result">
+          <p class="result-empty">Your idea will show up here, with a prompt to copy.</p>
+        </div>
+        <div class="panel">
+          <details>
+            <summary>See all 12 ideas</summary>
+            <ul class="list" id="list"></ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="start">
+    <h2><span class="num">3</span> Start your project</h2>
+    <p class="intro">Each run starts in a new, empty folder. Type these in a terminal, one line at a time.</p>
+    <div class="run">
+      <div>
+        <ol class="big">
+          <li>
+            <h3>Make a practice folder and start Claude Code</h3>
+            <div class="codebox"><pre>mkdir watchkeeper-practice
+cd watchkeeper-practice
+git init
+git commit --allow-empty -m "start"
+claude</pre></div>
+          </li>
+          <li>
+            <h3>Paste your prompt and press Enter</h3>
+            <p>The one you copied from the wheel. It starts with <code>/watchkeeper</code>.</p>
+          </li>
+          <li>
+            <h3>Answer its questions</h3>
+            <p>Plain words are fine, and so is "your call". Not sure? Use the suggested answers under your idea.</p>
+          </li>
+          <li>
+            <h3>Approve the plan</h3>
+            <p>It shows what "done" means, the tasks and a cost estimate. Say yes if it looks right, or ask for changes.</p>
+          </li>
+          <li>
+            <h3>Let it work</h3>
+            <p>Type <code>/watchkeeper status</code> any time to see where it's up to. When it's finished, it tells you what it built and where to open it.</p>
+          </li>
+        </ol>
+        <p class="note">Claude Code may ask before it runs a command. Read it, and allow it if it looks like part of the plan. If it says it doesn't know <code>/watchkeeper</code>, close and restart Claude Code, or run the install step again.</p>
+      </div>
+      <figure>
+        <img src="images/status.png" alt="The status file from a practice run: three tasks done, 15 of 15 checks passing, and the last few events." loading="lazy">
+        <figcaption>What you'll see: the status file from a real practice run (the recipe book), all 15 checks passing.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step" id="feedback">
+    <h2><span class="num">4</span> Tell us how it went</h2>
+    <div class="panel feedback">
+      <p>Short is fine. Where it got stuck or confused you helps most. The form needs a free GitHub account. No account? Just tell whoever sent you this link.</p>
+      <a class="primary" href="https://github.com/rudilabs/watchkeeper/issues/new?template=tried-it.md">Open the feedback form</a>
+    </div>
+  </section>
+
+  <footer>
+    Watchkeeper is free and open source under the MIT licence. <a href="https://github.com/rudilabs/watchkeeper">Read the docs on GitHub</a>, including the <a href="https://github.com/rudilabs/watchkeeper/blob/main/docs/tutorial-first-run.md">first-run tutorial</a>. In Claude Code you can also type <code>/watchkeeper spin</code>.
+  </footer>
+</div>
+
+<script>
+const IDEAS = /*IDEAS*/;
+const COLOURS = ["#e4775b", "#f0a24e", "#d9654b", "#f4b860", "#3aafa9", "#2b8c8a", "#5cc2b7", "#5b7db1", "#42628f", "#7894c4", "#4f6fa3", "#8aa2cf"];
+const KIND_COLOUR = { Fun: "#f0a24e", Interesting: "#3aafa9", Practical: "#7894c4" };
+const N = IDEAS.length;
+const SEG = 360 / N;
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const pointer = document.getElementById("pointer");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rotation = 0;
+let spinning = false;
+
+function textColour(hex) {
+  const v = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#14213d" : "#ffffff";
+}
+
+// Draws the wheel. With a winner, every other segment is dimmed.
+function draw(winner) {
+  const size = canvas.width, c = size / 2, r = c - 4;
+  ctx.clearRect(0, 0, size, size);
+  for (let i = 0; i < N; i++) {
+    const start = (-90 + i * SEG) * Math.PI / 180;
+    const end = start + SEG * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(c, c);
+    ctx.arc(c, c, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = COLOURS[i % COLOURS.length];
+    ctx.fill();
+    if (winner !== undefined && i !== winner) {
+      ctx.fillStyle = "rgba(14,23,38,.55)";
+      ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(14,23,38,.55)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(c, c);
+    ctx.rotate(start + (SEG / 2) * Math.PI / 180);
+    ctx.fillStyle = textColour(COLOURS[i % COLOURS.length]);
+    ctx.globalAlpha = winner !== undefined && i !== winner ? 0.55 : 1;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 34px system-ui, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText(String(IDEAS[i].n), r - 22, 0);
+    ctx.font = "600 25px system-ui, -apple-system, Segoe UI, sans-serif";
+    ctx.fillText(IDEAS[i].name, r - 72, 1);
+    ctx.restore();
+  }
+  if (winner !== undefined) {
+    const start = (-90 + winner * SEG) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.arc(c, c, r - 3, start, start + SEG * Math.PI / 180);
+    ctx.strokeStyle = "#e9b949";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+  }
+}
+
+function randomInt(max) {
+  const a = new Uint32Array(1);
+  crypto.getRandomValues(a);
+  return a[0] % max;
+}
+
+// Which segment is under the pointer at a given rotation.
+function segmentAt(rot) {
+  return Math.floor((((360 - rot) % 360) + 360) % 360 / SEG);
+}
+
+function tick() {
+  pointer.classList.remove("tick");
+  void pointer.offsetWidth;
+  pointer.classList.add("tick");
+}
+
+function setBusy(busy) {
+  spinning = busy;
+  document.getElementById("spin-btn").disabled = busy;
+  document.getElementById("hub").disabled = busy;
+}
+
+// Turns the wheel so that segment `index` stops under the pointer.
+function landOn(index, onDone) {
+  if (spinning) return;
+  setBusy(true);
+  draw();
+  const jitter = (randomInt(1000) / 1000 - 0.5) * SEG * 0.6;
+  const target = 360 - (index * SEG + SEG / 2) + jitter;
+  const current = ((rotation % 360) + 360) % 360;
+  let delta = ((target - current) % 360 + 360) % 360;
+  const finish = () => { draw(index); setBusy(false); onDone(); };
+  if (reduceMotion) {
+    rotation += delta;
+    canvas.style.transform = "rotate(" + rotation + "deg)";
+    finish();
+    return;
+  }
+  delta += 360 * (5 + randomInt(3));
+  const from = rotation;
+  const duration = 4800;
+  const t0 = performance.now();
+  let lastSeg = segmentAt(from);
+  function frame(now) {
+    const t = Math.min(1, (now - t0) / duration);
+    const eased = 1 - Math.pow(1 - t, 4);
+    rotation = from + delta * eased;
+    canvas.style.transform = "rotate(" + rotation + "deg)";
+    const seg = segmentAt(rotation);
+    if (seg !== lastSeg) { lastSeg = seg; tick(); }
+    if (t < 1) requestAnimationFrame(frame); else finish();
+  }
+  requestAnimationFrame(frame);
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
+
+function show(index) {
+  const idea = IDEAS[index];
+  const el = document.getElementById("result");
+  el.innerHTML =
+    '<span class="badge" style="background:' + KIND_COLOUR[idea.kind] + ';color:#14213d">' + idea.kind + "</span>" +
+    "<h3>" + escapeHtml(idea.name) + "</h3>" +
+    '<p class="meta">You get: ' + escapeHtml(idea.gets) + ". Needs: " + escapeHtml(idea.needs) + ".</p>" +
+    '<pre id="prompt">' + escapeHtml(idea.prompt) + "</pre>" +
+    '<button class="secondary" id="copy-prompt">Copy prompt</button> <button class="secondary" id="again">Spin again</button>' +
+    '<p class="unsure"><strong>If it asks and you are not sure:</strong> ' + escapeHtml(idea.unsure) + "</p>" +
+    '<p class="next"><a href="#start">Next: start your project</a></p>';
+  el.dataset.idea = String(idea.n);
+  const btn = document.getElementById("copy-prompt");
+  btn.onclick = () => copyText(idea.prompt, btn, "Copy prompt");
+  document.getElementById("again").onclick = spin;
+}
+
+// Copies text, then shows "Copied" on the button for a moment.
+function copyText(text, btn, label) {
+  const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = label), 1600); };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy") ? done() : (btn.textContent = "Press Ctrl+C"); } catch (e) { btn.textContent = "Press Ctrl+C"; }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+
+function spin() {
+  const index = randomInt(N);
+  landOn(index, () => show(index));
+}
+
+function buildList() {
+  const ul = document.getElementById("list");
+  IDEAS.forEach((idea, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.innerHTML = '<span class="dot" style="background:' + COLOURS[i] + '"></span><span>' + escapeHtml(idea.name) + ' <span style="color:#9aa8bf">(' + idea.kind + ")</span></span>";
+    b.onclick = () => { document.getElementById("spin").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); landOn(i, () => show(i)); };
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+}
+
+// A bar with a label and a copy button on every code block.
+document.querySelectorAll(".codebox").forEach(box => {
+  const bar = document.createElement("div");
+  bar.className = "codebar";
+  const label = document.createElement("span");
+  label.textContent = box.dataset.label || "Terminal";
+  const b = document.createElement("button");
+  b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+  b.onclick = () => copyText(box.querySelector("pre").textContent, b, "Copy");
+  bar.append(label, b);
+  box.prepend(bar);
+});
+
+// Windows or Mac tabs, starting on the one that matches this computer.
+function selectTab(id) {
+  document.querySelectorAll('[role="tab"]').forEach(t => {
+    const on = t.id === id;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+document.querySelectorAll('[role="tab"]').forEach(t => (t.onclick = () => selectTab(t.id)));
+if (!/Win/i.test(navigator.userAgent)) selectTab("tab-mac");
+
+document.getElementById("spin-btn").onclick = spin;
+document.getElementById("hub").onclick = spin;
+draw();
+buildList();
+</script>
+</body>
+</html>

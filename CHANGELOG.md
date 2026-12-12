@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 (12 December 2026)
+
+- New: a Start here page (`docs/index.html`) for people who haven't done this before. It walks through setting up Claude Code, Git and Watchkeeper, has the starter idea wheel, shows the commands to start a first project with copy buttons, and links to the **Tried it** form. It's published with GitHub Pages.
+- The page is built from `tools/pages/index.template.html` and `IDEAS.md` by `node tools/pages/build.mjs`, so the ideas can't drift out of step. `docs/wheel.html` now redirects to it.
+- README: a header image, a clip of the wheel spinning, and the status file from the first practice run.
+- The setup steps cover a fresh Git install, which needs your name and email before the first commit.
+
 ## 0.4.0 (12 December 2026)
 
 Fixes from the second real run: an existing personal project with private data, moved in from planning notes kept elsewhere. Its first task built test data and passed 7 of 7 checks. The run and the move found the gaps below. These changes haven't been run against an eval task yet.

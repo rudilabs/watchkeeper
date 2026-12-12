@@ -11,6 +11,7 @@ Rules for AI agents (and people) editing this repository. These are not rules fo
 - `docs/`: tutorial, explanation, guides and reference (Diátaxis).
 - `evals/`: practice tasks and the scorecard.
 - `extras/`: optional hooks, settings and scripts.
+- `tools/pages/`: the template and build script for the Start here page.
 
 ## Rules
 
@@ -23,5 +24,5 @@ Rules for AI agents (and people) editing this repository. These are not rules fo
 - Scripts must work on macOS, Linux and Windows, or come in a bash and a PowerShell version.
 - Hooks must never block Claude and must exit 0 on any error.
 - Writing style: plain words, short sentences, Australian English, no em dashes. Write for a beginner.
-- The wheel page (`docs/wheel.html`) carries a copy of the starter ideas. When you change `IDEAS.md`, update the page to match, and keep the ideas at twelve or change both together.
+- The Start here page (`docs/index.html`, published with GitHub Pages) carries a copy of the starter ideas. It's built from `tools/pages/index.template.html`: after changing `IDEAS.md` or the template, run `node tools/pages/build.mjs` and commit the result. Never edit `docs/index.html` by hand. Keep the ideas at twelve, or change the page and the build script together. `docs/wheel.html` only redirects there, so old links keep working.
 - Record every change in `CHANGELOG.md`.

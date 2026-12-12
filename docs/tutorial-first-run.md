@@ -48,7 +48,7 @@ Then let the wheel choose:
 /watchkeeper spin
 ```
 
-It shows you the idea and its prompt, then asks whether to go with it, spin again or pick another. You can also open the [wheel page](wheel.html) in your browser for a proper spin and copy the prompt from there, or browse [all twelve ideas](../.claude/skills/watchkeeper/IDEAS.md).
+It shows you the idea and its prompt, then asks whether to go with it, spin again or pick another. You can also spin the wheel on the [Start here page](https://rudilabs.github.io/watchkeeper/#spin) (or open `docs/index.html` from the download) and copy the prompt from there, or browse [all twelve ideas](../.claude/skills/watchkeeper/IDEAS.md).
 
 This tutorial follows idea 1, quiz night, as its example. Every idea runs the same way.
 

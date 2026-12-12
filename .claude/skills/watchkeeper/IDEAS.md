@@ -7,7 +7,7 @@ Use made-up data only. Don't put real customer, staff or personal details into a
 ## How to choose
 
 - Pick the one you like the look of.
-- Spin the wheel: open the [wheel page](../../../docs/wheel.html) in your browser.
+- Spin the wheel on the [Start here page](https://rudilabs.github.io/watchkeeper/#spin), or open `docs/index.html` from the download in your browser.
 - Or type `/watchkeeper spin` in Claude Code and it picks one for you.
 
 ## The list

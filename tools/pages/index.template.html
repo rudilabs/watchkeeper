@@ -176,7 +176,7 @@
       <div>
         <p class="eyebrow">Start here</p>
         <h1>Hand an idea to a crew of AI agents.</h1>
-        <p class="lede">Watchkeeper plans the work, hands it out, checks it with evidence and keeps a log. You approve the plan, and it wakes you when a decision is yours. A first project takes about 30 to 60 minutes. You don't need to know how to code.</p>
+        <p class="lede">Bring your idea to life without writing a line of code. Watchkeeper plans the work, hands it out, checks it with evidence and keeps a log, and you stay in charge of the plan and the big decisions. Start with your own idea, or spin for a starter project that takes about 30 to 60 minutes.</p>
       </div>
       <img src="images/crew.svg" alt="The crew: you, the captain; the orchestrator, who plans and never builds; workers, one task each; and checkers, who test with evidence.">
     </div>
@@ -186,7 +186,7 @@
     </figure>
     <ol class="path">
       <li><a href="#setup"><span class="num">1</span> Get set up</a></li>
-      <li><a href="#spin"><span class="num">2</span> Spin for an idea</a></li>
+      <li><a href="#spin"><span class="num">2</span> Your idea, or spin for one</a></li>
       <li><a href="#start"><span class="num">3</span> Start your project</a></li>
       <li><a href="#feedback"><span class="num">4</span> Tell us how it went</a></li>
     </ol>
@@ -197,7 +197,7 @@
     <div class="needs">
       <div class="need"><h3>A paid Claude plan</h3><p>Pro or higher. Claude Code, which Watchkeeper runs in, isn't in the free plan. <a href="https://claude.com/pricing">See the plans</a>. In the terminal you can use an Anthropic Console account, billed per use, instead.</p></div>
       <div class="need"><h3>A Windows or Mac computer</h3><p>Linux works too, in the terminal. You'll install Git, which is free, during setup.</p></div>
-      <div class="need"><h3>About an hour</h3><p>Ten minutes to set up, once. A first project then takes 30 to 60 minutes, most of it waiting while the crew works.</p></div>
+      <div class="need"><h3>About an hour</h3><p>Ten minutes to set up, once. A starter idea then takes 30 to 60 minutes, most of it waiting while the crew works. Your own project may take longer.</p></div>
       <div class="need"><h3>A web browser</h3><p>Most starter ideas build a web page. If you have Chrome or Edge, the tester can click through the page itself.</p></div>
     </div>
     <p class="small needs-note">Runs use a fair share of your plan's usage. If you hit a limit, Claude tells you when it resets; then type <code>/watchkeeper continue</code> to pick up where it stopped. Watchkeeper itself is free. A free GitHub account is only needed if you want to send feedback.</p>
@@ -222,12 +222,12 @@
             <p>Windows: <a href="https://git-scm.com/downloads/win">download Git</a>, open the file, and click <strong>Next</strong> on every screen. Mac: nothing to do now. If your Mac later asks to install developer tools, click <strong>Install</strong>.</p>
           </li>
           <li>
-            <h3>Make a practice folder</h3>
-            <p>Make a new, empty folder, for example on your Desktop, and call it <code>watchkeeper-practice</code>.</p>
+            <h3>Make a project folder</h3>
+            <p>Make a new, empty folder for your project, for example on your Desktop, and give it a name like <code>my-project</code>. Or ask Claude to make one for you.</p>
           </li>
           <li>
             <h3>Open it in Claude</h3>
-            <p>In the Claude app, click the <strong>Code</strong> tab. Under the message box, choose <strong>Local</strong>, then click the folder button, choose <strong>Open folder…</strong>, and pick your practice folder.</p>
+            <p>In the Claude app, click the <strong>Code</strong> tab. Under the message box, choose <strong>Local</strong>, then click the folder button, choose <strong>Open folder…</strong>, and pick your project folder.</p>
           </li>
         </ol>
       </div>
@@ -242,10 +242,10 @@
             <p><a href="https://git-scm.com/downloads">Download Git</a> and install it with the default settings.</p>
           </li>
           <li>
-            <h3>Make a practice folder</h3>
-            <p>Open a terminal and type these, one line at a time:</p>
-            <div class="codebox"><pre>mkdir watchkeeper-practice
-cd watchkeeper-practice</pre></div>
+            <h3>Make a project folder</h3>
+            <p>Open a terminal and type these, one line at a time. Or skip this step: start <code>claude</code> anywhere and ask it to make a project folder for you.</p>
+            <div class="codebox"><pre>mkdir my-project
+cd my-project</pre></div>
           </li>
           <li>
             <h3>Start Claude Code in it</h3>
@@ -278,14 +278,14 @@ cd watchkeeper-practice</pre></div>
         </div>
         <div class="tabpanel" role="tabpanel" id="os-win" aria-labelledby="tab-win"><div class="codebox" data-label="PowerShell"><pre>powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></div>
         <div class="tabpanel" role="tabpanel" id="os-mac" aria-labelledby="tab-mac" hidden><div class="codebox"><pre>bash install.sh</pre></div></div>
-        <p class="small">Then, in your practice folder, run <code>git init</code> and <code>git commit --allow-empty -m "start"</code>.</p>
+        <p class="small">Then, in your project folder, run <code>git init</code> and <code>git commit --allow-empty -m "start"</code>.</p>
       </details>
     </div>
   </section>
 
   <section class="step" id="spin">
-    <h2><span class="num">2</span> Spin for an idea</h2>
-    <p class="intro">Twelve small practice projects: fun, interesting and practical. Spin the wheel, or open the list and pick one yourself.</p>
+    <h2><span class="num">2</span> Your idea, or spin for one</h2>
+    <p class="intro">Already know what you want to build? Skip the wheel and <a href="#start">start your project</a> with your own idea. No idea yet? Here are twelve small starter projects, each about 30 to 60 minutes: fun, interesting and practical. Spin the wheel, or open the list and pick one yourself.</p>
     <div class="layout">
       <div>
         <div class="wheel-wrap">
@@ -314,13 +314,13 @@ cd watchkeeper-practice</pre></div>
 
   <section class="step" id="start">
     <h2><span class="num">3</span> Start your project</h2>
-    <p class="intro">In Claude, in your practice folder: the app or the terminal, whichever you set up.</p>
+    <p class="intro">In Claude, in your project folder: the app or the terminal, whichever you set up.</p>
     <div class="run">
       <div>
         <ol class="big">
           <li>
-            <h3>Paste your prompt and press Enter</h3>
-            <p>The one you copied from the wheel. It starts with <code>/watchkeeper</code>. Or type <code>/watchkeeper spin</code> and let Claude pick.</p>
+            <h3>Describe your idea and press Enter</h3>
+            <p>Type <code>/watchkeeper</code> and then your idea in plain words, for example <code>/watchkeeper an app that lists local gigs and lets me save favourites</code>. Using a starter idea? Paste the prompt you copied from the wheel, or type <code>/watchkeeper spin</code> and let Claude pick.</p>
           </li>
           <li>
             <h3>Answer its questions</h3>
@@ -336,7 +336,7 @@ cd watchkeeper-practice</pre></div>
           </li>
           <li>
             <h3>Open what it built</h3>
-            <p>When it's finished, it tells you which file to open. Double-click it in your practice folder, or click the file name in the app.</p>
+            <p>When it's finished, it tells you which file to open. Double-click it in your project folder, or click the file name in the app.</p>
           </li>
         </ol>
         <p class="note">Claude asks before it runs some commands. Read each one, and click Allow if it looks like part of the plan. If <code>/watchkeeper</code> isn't in the list when you type <code>/</code>, start a new session or send the setup message again.</p>

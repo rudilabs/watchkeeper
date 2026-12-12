@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3 (13 December 2026)
+
+- Own idea first. The README and the Start here page now lead with "Bring your idea to life without writing a line of code" and treat your own idea as the main way in. Spinning for a starter idea is the option for people without one, and the 30 to 60 minutes now refers to starter ideas only.
+- The project folder can be one you make yourself or one Claude makes for you. The Start here page calls it a project folder, not a practice folder.
+- The repo description on GitHub matches the new opening line.
+
 ## 0.5.2 (12 December 2026)
 
 - Start here page: a "what you'll need" list before setup. It covers a paid Claude plan (Pro or higher, or a Console account in the terminal), a Windows or Mac computer, about an hour, a web browser, and what to do if you hit a usage limit.

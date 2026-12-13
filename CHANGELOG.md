@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a task note for a separate add-on, a night runner that looks after several projects (`addons/night-runner/TASK.md`). Nothing is built yet, and Watchkeeper itself is unchanged.
+
 ## 0.5.3 (13 December 2026)
 
 - Own idea first. The README and the Start here page now lead with "Bring your idea to life without writing a line of code" and treat your own idea as the main way in. Spinning for a starter idea is the option for people without one, and the 30 to 60 minutes now refers to starter ideas only.

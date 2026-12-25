@@ -70,7 +70,7 @@ Everything lives in `.watchkeeper/` at the project root. Templates are in this s
 | `handoffs/T-NNN-R.md` | [HANDOFF.md](templates/HANDOFF.md) | The worker on that task |
 | `reports/*.md` | [REPORT.md](templates/REPORT.md), [DRIFT-CHECK.md](templates/DRIFT-CHECK.md) | You save what the reviewer, tester or drift checker returns, unedited |
 | `RETRO.md` | [RETRO.md](templates/RETRO.md) | You |
-| `runs/`, `telemetry/` | none | Scripts and hooks, never agents |
+| `runs/`, `telemetry/` | none | Scripts and hooks, never edited by hand |
 
 ## Agents you can start
 

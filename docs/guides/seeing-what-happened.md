@@ -1,6 +1,6 @@
 # Seeing what happened
 
-Telemetry means a record of what the agents did, written as it happens, so you don't have to ask. Watchkeeper has three layers. The first works out of the box; the other two are optional.
+Telemetry means a record of what the agents did, written as it happens, so you don't have to ask. Watchkeeper has three layers and a report that reads them. The first works out of the box; the other two are optional.
 
 ## Layer 1: status and log (always on)
 
@@ -41,10 +41,34 @@ For a proper dashboard you'd send them to a collector (for example Grafana or Ho
 
 For unattended runs there's a simpler option: the run script saves Claude Code's JSON result, which includes a cost estimate, to `.watchkeeper/runs/`.
 
+## The report: time and tokens by stage
+
+With hooks on (layer 2) and [Node](https://nodejs.org/) installed, run this from your project folder:
+
+```bash
+node ~/.claude/skills/watchkeeper/telemetry.mjs report
+```
+
+It writes two files in `.watchkeeper/telemetry/`:
+
+- `TELEMETRY.md`: tables you can read. Each stage, each agent run, how long it took and the tokens it used.
+- `summary.json`: the same figures for a dashboard or another program.
+
+Stages come from the orchestrator marking them as it goes. You can mark one yourself with `telemetry.mjs stage "research"`, and add work the hooks can't see with `telemetry.mjs record --stage research --agent "me" --what "Rang two suppliers" --outcome "one replied"`.
+
+Read the figures with these in mind:
+
+- "not measured" means there was nothing to measure from. It doesn't mean zero.
+- Recorded work is only as good as whoever wrote it down, so it has its own table.
+- Agent time is wall-clock time from start to stop, including any wait for you to approve a command.
+- Tokens come from Claude Code's transcript files. Claude Code deletes old ones, so run the report soon after a run. Figures already in `summary.json` are kept.
+- It shows no cost for attended runs, because Watchkeeper doesn't guess prices.
+
 ## Questions the record should answer
 
 - Where is it up to, and is anything waiting on me? `STATUS.md`.
 - What happened while I was away? `LOG.md`, then `runs/`.
 - Why did a check fail? The report in `reports/`, then the handoff for that task.
 - How much did it cost? `runs/`, or OpenTelemetry.
+- How long did each stage take, and how many tokens? `telemetry/TELEMETRY.md`.
 - Did the agents actually do what the log says? Compare with `telemetry/hook-events.jsonl`.

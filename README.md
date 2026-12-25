@@ -71,7 +71,7 @@ While it works, `.watchkeeper/STATUS.md` shows where things are. This is the one
 | Evidence | Every pass or fail comes with proof: command output, a screenshot path, a run ID. |
 | Drift | When work slowly moves away from what you asked for. The drift checker looks for it at every milestone. |
 | Human in the loop | You approve the plan and the final result. Anything risky or hard to undo waits for you. |
-| The log (telemetry) | A live `STATUS.md` dashboard, an event `LOG.md`, and optional automatic logging with hooks. |
+| The log (telemetry) | A live `STATUS.md` dashboard, an event `LOG.md`, and optional automatic logging with hooks, with a report of time and tokens by stage. |
 | Night orders (unattended runs) | Once you approve a plan, you can leave it running with a budget cap and limits of your own. It stops and waits when it needs you. |
 | Evals | Practice tasks and a scorecard so you can tell whether a change to Watchkeeper made it better or worse. |
 

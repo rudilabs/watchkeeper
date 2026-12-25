@@ -34,6 +34,8 @@ Lookup tables for files, agents, statuses, events, commands and terms.
 | `runs/` | Raw results of unattended runs | Run script |
 | `scratch/` | Temporary files from agents: test scripts, browser profiles. `.watchkeeper/.gitignore` keeps it out of git | Any agent |
 | `telemetry/hook-events.jsonl` | Automatic event log | Hook script |
+| `telemetry/stage-events.jsonl` | Stage marks and recorded work | `telemetry.mjs` |
+| `telemetry/TELEMETRY.md`, `telemetry/summary.json` | Time and tokens by stage | `telemetry.mjs report` |
 
 One writer per file. Nobody edits a file someone else owns.
 

@@ -196,7 +196,16 @@ The user should be able to see what happened without asking you.
 - Anything you tell the user you will do goes on the task board, or under "Your tasks and open questions", in the same session. A promise that isn't written down gets lost.
 - `LOG.md` is append-only. Add one row per event, never edit old rows. Event types: `run_started`, `run_resumed`, `question_asked`, `plan_approved`, `task_started`, `task_finished`, `check_finished`, `fix_created`, `drift_check`, `waiting_on_user`, `budget_warning`, `night_orders`, `paused`, `handed_back`, `feedback_sent`.
 - Timestamps come from the system clock. Run `date '+%Y-%m-%d %H:%M'` right before you write each log row or status update, and copy its output. Never estimate, round or reuse an earlier time.
-- `runs/` and `telemetry/` are written by scripts and hooks. Read them when summarising, but never edit them.
+- `runs/` and `telemetry/` are written by scripts and hooks. Read them when summarising, but never edit them by hand.
+
+### Time and tokens by stage
+
+`telemetry.mjs` in this folder turns the hook log into time and token figures for each stage. It needs Node. If `node` isn't there, skip these two commands and carry on.
+
+- Each time you enter a new phase or milestone, run `node ${CLAUDE_SKILL_DIR}/telemetry.mjs stage "<name>"`, for example `stage "3 plan"` or `stage "4 build M1"`.
+- At hand back, and for `status`, run `node ${CLAUDE_SKILL_DIR}/telemetry.mjs report`, then read `.watchkeeper/telemetry/TELEMETRY.md`. For `status`, this and reading are all you do.
+- For work the hooks can't see (another session, another tool, a person), use `record`, giving `--stage`, `--agent`, `--what` and `--outcome`. Add `--started` and `--ended` only if you read them from a clock or a log.
+- Pass the figures on as written. "not measured" stays "not measured": never fill it with an estimate.
 
 ## Keeping it on course (drift)
 

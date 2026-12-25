@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (25 December 2026)
 
+- New: `telemetry.mjs` turns the hook log into a report by stage: agent runs, how long each took, and tokens read from Claude Code's transcripts. It writes `.watchkeeper/telemetry/TELEMETRY.md` for you and `summary.json` for dashboards. Anything it can't measure says "not measured".
+- The orchestrator now marks each stage, and can record work the hooks can't see. Recorded work is listed apart and labelled as not checked.
+- Needs Node. Without it, everything else works as before.
+- Tested with made-up hook events (`tools/tests/telemetry.test.mjs`). Not yet tried in a live run or against an eval task.
 - Added a task note for a separate add-on, a night runner that looks after several projects (`addons/night-runner/TASK.md`). Nothing is built yet, and Watchkeeper itself is unchanged.
 
 ## 0.5.3 (13 December 2026)
